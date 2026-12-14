@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D33">
+<title>동네흥정 — 동네상권 흥정 · 통합포인트 (시안)</title>
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#F5F1E8;
+  --paper-2:#EFE9DC;
+  --surface:#FFFDF8;
+  --surface-2:#FBF7EF;
+  --ink:#1D2A24;
+  --ink-2:#4A5A52;
+  --ink-3:#7C8A82;
+  --line:#E4DCCB;
+  --line-2:#EFE8D9;
+  --green:#0F5B4A;
+  --green-deep:#0B3F33;
+  --green-soft:#E4EFE8;
+  --terra:#C94F2B;
+  --terra-soft:#FBEAE1;
+  --gold:#9A6F1E;
+  --gold-soft:#F7EDD8;
+  --amber:#B06A12;
+  --amber-soft:#FBF0DC;
+  --slate:#5C6B75;
+  --slate-soft:#EDF1F3;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 1px 2px rgba(29,42,36,.05), 0 14px 30px -22px rgba(29,42,36,.45);
+  --shadow-lg:0 2px 4px rgba(29,42,36,.06), 0 24px 50px -28px rgba(29,42,36,.5);
+  --font:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);
+  background-image:
+    radial-gradient(900px 420px at 12% -8%, #FBEFD9 0%, rgba(251,239,217,0) 62%),
+    radial-gradient(820px 420px at 96% -4%, #E4EFE8 0%, rgba(228,239,232,0) 60%);
+  background-repeat:no-repeat;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3,h4,p{margin:0}
+button{font-family:inherit}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ topbar ============ */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,247,240,.88);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.topbar__inner{
+  max-width:1180px;margin:0 auto;padding:12px 20px 10px;
+  display:flex;align-items:center;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand__mark{
+  width:38px;height:38px;border-radius:12px;flex:none;
+  background:linear-gradient(150deg,#146B57,#0B3F33);
+  display:grid;place-items:center;color:#F6E7C4;
+  box-shadow:0 6px 14px -8px rgba(11,63,51,.9);
+}
+.brand__mark svg{width:21px;height:21px;display:block}
+.brand__text{display:flex;flex-direction:column;min-width:0}
+.brand__text strong{font-size:17px;letter-spacing:-.02em;line-height:1.2}
+.brand__text small{font-size:11px;color:var(--ink-3);letter-spacing:-.01em;white-space:nowrap}
+.mode{
+  display:flex;gap:3px;padding:3px;border-radius:13px;background:var(--paper-2);
+  border:1px solid var(--line);margin-left:auto;flex:none;
+}
+.mode__btn{
+  appearance:none;border:0;background:transparent;color:var(--ink-2);
+  font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  padding:7px 14px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:6px;
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.mode__btn.is-active{background:#fff;color:var(--green-deep);box-shadow:0 1px 3px rgba(29,42,36,.14)}
+.mode__btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.mode__badge{
+  min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--terra);color:#fff;
+  font-size:10.5px;font-weight:700;display:grid;place-items:center;line-height:1;
+}
+.mode__badge[hidden]{display:none}
+.topbar__right{display:flex;align-items:center;gap:8px;flex:none}
+.who{
+  font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;white-space:nowrap;
+}
+.who b{color:var(--green-deep)}
+
+/* tabs */
+.tabs{
+  max-width:1180px;margin:0 auto;padding:0 20px 0;
+  display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none;border:0;background:none;cursor:pointer;white-space:nowrap;
+  padding:9px 2px 11px;font-size:14px;font-weight:600;color:var(--ink-3);
+  border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px;
+  transition:color .16s,border-color .16s;
+}
+.tab.is-active{color:var(--green-deep);border-bottom-color:var(--green)}
+.tab:hover{color:var(--ink-2)}
+.tab__count{
+  font-size:10.5px;font-weight:700;background:var(--terra);color:#fff;
+  border-radius:99px;padding:1px 6px;line-height:1.5;
+}
+.tab__count--muted{background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line)}
+
+/* ============ layout ============ */
+.layout{
+  max-width:1180px;margin:0 auto;padding:22px 20px 90px;
+  display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:26px;align-items:start;
+}
+.content{min-width:0}
+.view{display:none;animation:fade .26s ease both}
+.view.is-active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+
+/* ============ generic ============ */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.card--pad{padding:18px}
+.sec{margin-bottom:22px}
+.sec:last-child{margin-bottom:0}
+.sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sec__title{font-size:15.5px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.sec__title::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--green);display:block}
+.sec__sub{font-size:12px;color:var(--ink-3);letter-spacing:-.01em}
+.muted{color:var(--ink-3)}
+.tiny{font-size:11.5px}
+.hint{font-size:11.5px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1;min-width:0}
+.divider{height:1px;background:var(--line-2);margin:14px 0}
+
+.btn{
+  appearance:none;border:1px solid transparent;border-radius:12px;cursor:pointer;
+  font-size:13.5px;font-weight:650;letter-spacing:-.01em;padding:0 15px;height:42px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s,background .16s,box-shadow .16s,border-color .16s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.btn--primary{background:var(--green);color:#fff;box-shadow:0 8px 18px -12px rgba(15,91,74,.9)}
+.btn--primary:hover{background:#0D5142}
+.btn--accent{background:var(--terra);color:#fff}
+.btn--accent:hover{background:#B54524}
+.btn--ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn--ghost:hover{border-color:#D3C8B3;background:var(--surface-2)}
+.btn--soft{background:var(--green-soft);color:var(--green-deep);border-color:#CFE0D7}
+.btn--soft:hover{background:#DCEBE3}
+.btn--danger{background:#fff;border-color:#E9C7BC;color:#A63C20}
+.btn--danger:hover{background:#FDF2EE}
+.btn--tiny{height:31px;font-size:12px;padding:0 11px;border-radius:9px}
+.btn--block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn--lg{height:48px;font-size:15px;border-radius:14px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:4px;border-radius:99px;
+  font-size:11px;font-weight:650;padding:3px 8px;line-height:1.5;letter-spacing:-.01em;
+  border:1px solid transparent;white-space:nowrap;
+}
+.chip--green{background:var(--green-soft);color:#0B4A3B;border-color:#CFE0D7}
+.chip--terra{background:var(--terra-soft);color:#9B3B1D;border-color:#F2D5C8}
+.chip--gold{background:var(--gold-soft);color:#7A5714;border-color:#EBDCB8}
+.chip--slate{background:var(--slate-soft);color:#4A5A65;border-color:#DDE5E9}
+.chip--amber{background:var(--amber-soft);color:#8A5209;border-color:#EFDCB9}
+.chip--line{background:#fff;color:var(--ink-2);border-color:var(--line)}
+
+/* ============ points hero ============ */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 20px;
+  color:#F3F7F4;border:1px solid #0B3F33;
+  background:
+    radial-gradient(120% 130% at 100% 0%, #1B7A62 0%, rgba(27,122,98,0) 55%),
+    linear-gradient(145deg,#11574A 0%,#0A3A30 100%);
+  box-shadow:0 2px 4px rgba(11,63,51,.12),0 24px 40px -30px rgba(11,63,51,.9);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:16px 16px;opacity:.5;
+  mask-image:linear-gradient(120deg,rgba(0,0,0,.85),transparent 60%);
+  -webkit-mask-image:linear-gradient(120deg,rgba(0,0,0,.85),transparent 60%);
+}
+.hero__top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.hero__label{font-size:12.5px;color:#A9C9BA;letter-spacing:.01em}
+.hero__balance{
+  font-size:40px;font-weight:750;letter-spacing:-.03em;line-height:1.15;margin:2px 0 0;
+  display:flex;align-items:baseline;gap:3px;
+}
+.hero__balance span{font-size:19px;font-weight:650;color:#CFE3D8}
+.hero__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hero .chip--on{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22);color:#DFEEE5}
+.hero .chip--on b{color:#fff;font-weight:700}
+.hero__qr{
+  flex:none;text-align:center;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 8px 6px;
+}
+.hero__qr canvas{width:74px;height:74px;display:block;border-radius:6px;background:#fff}
+.hero__qr small{display:block;font-size:9.5px;color:#B9D3C6;margin-top:4px;letter-spacing:.02em}
+.hero__foot{
+  position:relative;margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:11.5px;color:#B9D3C6;
+}
+.hero__foot b{color:#F1F7F3;font-weight:650}
+.hero__stores{display:flex;gap:4px}
+.hero__store{
+  width:23px;height:23px;border-radius:7px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.28);
+}
+
+/* ============ point stats ============ */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow)}
+.stat__k{font-size:11px;color:var(--ink-3);letter-spacing:-.01em}
+.stat__v{font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-top:1px}
+.stat__v small{font-size:11.5px;font-weight:600;color:var(--ink-3);margin-left:1px}
+
+/* ============ store list ============ */
+.stores{display:flex;flex-direction:column;gap:10px}
+.store{
+  display:flex;align-items:center;gap:13px;padding:14px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:border-color .16s,transform .16s;
+}
+.store:hover{border-color:#D6C9B2}
+.store__tile{
+  width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center;
+  color:#FFF6E6;font-size:20px;font-weight:700;letter-spacing:-.02em;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 16px -12px rgba(0,0,0,.7);
+}
+.store__body{flex:1;min-width:0}
+.store__name{font-size:14.5px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.store__meta{font-size:11.5px;color:var(--ink-3);margin-top:2px;display:flex;flex-wrap:wrap;gap:0 7px}
+.store__meta i{font-style:normal;color:#C9BEA9}
+.store__tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.store__action{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.store__rate{font-size:11px;font-weight:700;color:var(--green-deep);background:var(--green-soft);border:1px solid #CFE0D7;border-radius:8px;padding:2px 7px}
+
+/* ============ forms ============ */
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:650;color:var(--ink-2);margin-bottom:6px;letter-spacing:-.01em}
+.label small{font-weight:500;color:var(--ink-3);font-size:11px}
+.input,select.input,textarea.input{
+  width:100%;min-width:0;height:44px;padding:0 13px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-family:inherit;font-size:14px;color:var(--ink);
+  transition:border-color .16s,box-shadow .16s;
+  appearance:none;
+}
+textarea.input{height:auto;min-height:76px;padding:11px 13px;line-height:1.55;resize:vertical}
+.input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(15,91,74,.12)}
+.input::placeholder{color:#A9B3AC}
+.select-wrap{position:relative}
+.select-wrap::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;
+  border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;height:44px;overflow:hidden}
+.stepper button{width:40px;height:100%;border:0;background:#fff;font-size:17px;color:var(--ink-2);cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--surface-2)}
+.stepper input{flex:1;min-width:0;width:100%;height:100%;border:0;text-align:center;font-family:inherit;font-size:14.5px;font-weight:650;color:var(--ink);background:transparent}
+.stepper input:focus{outline:none}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.optcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.optcard{
+  position:relative;display:flex;flex-direction:column;gap:2px;padding:11px 11px 10px;
+  border:1px solid var(--line);border-radius:13px;background:#fff;cursor:pointer;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.optcard input{position:absolute;opacity:0;pointer-events:none}
+.optcard b{font-size:12.5px;letter-spacing:-.01em}
+.optcard small{font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.35}
+.optcard:has(input:checked){border-color:var(--green);background:#F4FAF6;box-shadow:0 0 0 2px rgba(15,91,74,.12)}
+.optcard:has(input:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+
+.check{
+  display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface-2);cursor:pointer;font-size:12.5px;line-height:1.5;
+}
+.check input{width:17px;height:17px;accent-color:var(--green);margin:1px 0 0;flex:none}
+.check b{font-weight:650}
+.check span{color:var(--ink-3);display:block;font-size:11px}
+
+.alert{
+  display:none;gap:9px;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.5;
+  background:var(--amber-soft);border:1px solid #EFDCB9;color:#7A4A08;margin-bottom:14px;
+}
+.alert.is-on{display:flex}
+.alert--green{background:#F1F8F3;border-color:#CFE0D7;color:#0B4A3B}
+.alert b{font-weight:700}
+
+/* store picker in form */
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick{
+  display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);
+  border-radius:13px;background:#fff;cursor:pointer;text-align:left;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.pick__tile{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#FFF6E6;font-size:13.5px;font-weight:700;flex:none}
+.pick__t{font-size:12.5px;font-weight:650;letter-spacing:-.02em;line-height:1.3}
+.pick__s{font-size:10.5px;color:var(--ink-3);margin-top:1px}
+.pick.is-on{border-color:var(--green);background:#F4FAF6;box-shadow:0 0 0 2px rgba(15,91,74,.12)}
+.pick.is-off{opacity:.55}
+.pick:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+.est{
+  border:1px dashed #D8CBAB;background:linear-gradient(180deg,#FFFCF3,#FFFDF8);
+  border-radius:14px;padding:14px;margin-top:4px;
+}
+.est__row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-2);padding:3px 0}
+.est__row b{font-weight:650;color:var(--ink)}
+.est__total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding-top:10px;border-top:1px dashed #DDD0B3}
+.est__total span{font-size:12.5px;font-weight:650;color:var(--ink-2)}
+.est__total b{font-size:22px;font-weight:750;letter-spacing:-.03em;color:var(--green-deep)}
+.est__total b small{font-size:12px;font-weight:600;color:var(--ink-3);margin-left:2px}
+
+/* ============ bargain list ============ */
+.bargains{display:flex;flex-direction:column;gap:12px}
+.bg-card{padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.bg-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+.bg-card[data-status="pending"]::before{background:var(--amber)}
+.bg-card[data-status="countered"]::before{background:var(--terra)}
+.bg-card[data-status="accepted"]::before{background:var(--green)}
+.bg-card[data-status="used"]::before{background:#7FA294}
+.bg-card[data-status="rejected"]::before,.bg-card[data-status="expired"]::before,.bg-card[data-status="canceled"]::before{background:#C6BFAF}
+.bg-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.bg-who{display:flex;align-items:center;gap:9px;min-width:0}
+.bg-tile{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#FFF6E6;font-size:13px;font-weight:700;flex:none}
+.bg-name{font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.bg-when{font-size:11px;color:var(--ink-3);margin-top:1px}
+.bg-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.term{background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;min-width:0}
+.term__k{font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em}
+.term__v{font-size:12.5px;font-weight:650;letter-spacing:-.01em;margin-top:1px;overflow-wrap:anywhere}
+.bg-note{font-size:11.5px;color:var(--ink-3);margin-top:9px;background:#FBF7EE;border-radius:9px;padding:7px 10px;line-height:1.5}
+.bg-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+
+.timer{margin-top:12px;background:var(--amber-soft);border:1px solid #EFDCB9;border-radius:11px;padding:9px 11px}
+.timer__top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8A5209;font-weight:650;gap:8px}
+.timer__top b{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.timer__bar{height:5px;border-radius:99px;background:#EFDEC0;margin-top:6px;overflow:hidden}
+.timer__fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#E0A551,#C97A16);transition:width .9s linear}
+.timer.is-urgent{background:#FDECE6;border-color:#F2CFC3}
+.timer.is-urgent .timer__top{color:#A63C20}
+.timer.is-urgent .timer__fill{background:linear-gradient(90deg,#E5795A,#C94F2B)}
+.timer--slate{background:var(--slate-soft);border-color:#DDE5E9}
+.timer--slate .timer__top{color:#4A5A65}
+.timer--slate .timer__fill{background:#9DB0BA}
+
+/* coupon */
+.coupon{
+  margin-top:12px;border-radius:14px;border:1px dashed #B9CDBF;background:
+    linear-gradient(180deg,#F5FBF7,#FFFFFF);
+  padding:13px;display:flex;gap:13px;align-items:center;
+}
+.coupon__qr{flex:none;background:#fff;padding:5px;border-radius:9px;border:1px solid var(--line);cursor:zoom-in}
+.coupon__qr canvas{width:78px;height:78px;display:block}
+.coupon__body{min-width:0;flex:1}
+.coupon__code{font-size:11px;letter-spacing:.14em;color:var(--ink-3);font-weight:650}
+.coupon__title{font-size:13px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.coupon__meta{font-size:11px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+.coupon__held{font-size:11px;color:var(--green-deep);font-weight:650;margin-top:4px}
+
+/* counter offer */
+.counter{
+  margin-top:12px;border-radius:13px;background:var(--terra-soft);border:1px solid #F2D5C8;padding:12px 13px;
+}
+.counter__k{font-size:10.5px;font-weight:700;color:#9B3B1D;letter-spacing:.02em}
+.counter__v{font-size:13px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.counter__m{font-size:11.5px;color:#8A4C34;margin-top:4px;line-height:1.5}
+
+.empty{
+  text-align:center;padding:34px 20px;border-radius:16px;border:1px dashed var(--line);
+  background:rgba(255,253,248,.6);color:var(--ink-3);font-size:12.5px;line-height:1.7;
+}
+.empty b{display:block;color:var(--ink-2);font-size:13.5px;margin-bottom:2px}
+
+/* ============ owner ============ */
+.storebar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:14px}
+.storebar::-webkit-scrollbar{display:none}
+.storebar button{
+  flex:none;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:11px;
+  border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2);
+  transition:border-color .15s,background .15s,color .15s;
+}
+.storebar button .dot{width:8px;height:8px;border-radius:3px;flex:none}
+.storebar button.is-on{border-color:var(--green);background:#F4FAF6;color:var(--green-deep);box-shadow:0 0 0 2px rgba(15,91,74,.1)}
+.storebar button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+.req{
+  padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow);border-left:3px solid var(--amber);
+}
+.req--countered{border-left-color:var(--terra)}
+.req--accepted{border-left-color:var(--green)}
+.req--flat{border-left:1px solid var(--line);padding:14px}
+.req__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.req__cust{font-size:14px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.req__id{font-size:10.5px;color:var(--ink-3);font-weight:600;letter-spacing:.04em}
+.req__time{font-size:11px;color:var(--ink-3);white-space:nowrap}
+.req__terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:11px}
+.req__actions{display:flex;gap:7px;margin-top:13px}
+.req__actions .btn{flex:1;height:40px;font-size:13px}
+.req__actions .btn--icon{flex:0 0 92px}
+
+.counterform{margin-top:12px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);padding:13px}
+.counterform__head{font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+.counterform .grid-2{gap:8px}
+
+/* POS */
+.pos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.custs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.custs::-webkit-scrollbar{display:none}
+.cust{
+  flex:none;min-width:132px;text-align:left;padding:11px 12px;border-radius:13px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.cust.is-on{border-color:var(--green);background:#F4FAF6;box-shadow:0 0 0 2px rgba(15,91,74,.12)}
+.cust__n{font-size:12.5px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:5px}
+.cust__i{font-size:10.5px;color:var(--ink-3);letter-spacing:.03em;margin-top:1px}
+.cust__p{font-size:11.5px;color:var(--green-deep);font-weight:700;margin-top:5px}
+.cust__p small{font-weight:600;color:var(--ink-3);font-size:10.5px}
+.seg{display:flex;gap:4px;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{flex:1;height:34px;border:0;border-radius:8px;background:transparent;font-size:12.5px;font-weight:650;color:var(--ink-2);cursor:pointer}
+.seg button.is-on{background:#fff;color:var(--green-deep);box-shadow:0 1px 3px rgba(29,42,36,.14)}
+.paybig{font-size:26px;font-weight:750;letter-spacing:-.03em;text-align:right;color:var(--green-deep)}
+.paybig small{font-size:12px;color:var(--ink-3);font-weight:600;margin-left:2px}
+.amt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:#fff;height:48px;padding:0 13px}
+.amt input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-align:right}
+.amt input:focus{outline:none}
+.amt span{font-size:13px;font-weight:650;color:var(--ink-3)}
+.amt:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,91,74,.12)}
+.quick{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:11px;font-weight:600;color:var(--ink-2);padding:4px 8px;cursor:pointer}
+.quick button:hover{background:var(--surface-2)}
+
+.receipt{border-radius:12px;background:#0B3F33;color:#E7F1EA;padding:13px 14px;font-size:12px;line-height:1.7;margin-top:12px}
+.receipt b{color:#fff}
+.receipt .r-line{display:flex;justify-content:space-between;gap:10px}
+.receipt .r-total{display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.25);font-size:13.5px;font-weight:700}
+
+.settle{display:grid;gap:0}
+.settle__row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2)}
+.settle__row:last-of-type{border-bottom:0}
+.settle__row b{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.settle__row .plus{color:var(--green-deep)}
+.settle__row .minus{color:var(--terra)}
+.settle__net{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding:12px 13px;
+  border-radius:12px;background:#F4FAF6;border:1px solid #CFE0D7;
+}
+.settle__net span{font-size:12px;font-weight:650;color:var(--ink-2)}
+.settle__net b{font-size:19px;font-weight:750;letter-spacing:-.02em;color:var(--green-deep)}
+.settle__net b small{font-size:11px;font-weight:600;color:var(--ink-3)}
+
+/* settings */
+.guard{margin-bottom:18px}
+.guard:last-child{margin-bottom:0}
+.guard__top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:2px}
+.guard__k{font-size:13px;font-weight:650;letter-spacing:-.01em}
+.guard__v{font-size:14px;font-weight:750;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.guard__d{font-size:11px;color:var(--ink-3);margin-top:1px;line-height:1.45}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:6px 0 0;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:#E6DCC8;border:1px solid #DCD0B8}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--green);
+  margin-top:-8px;box-shadow:0 2px 6px rgba(29,42,36,.2);
+}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#E6DCC8;border:1px solid #DCD0B8}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--green)}
+input[type=range]:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:8px}
+
+/* ============ aside ============ */
+.aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:112px}
+.aside__card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:15px}
+.aside__title{font-size:12.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.aside__title span{font-size:10px;font-weight:700;color:var(--green-deep);background:var(--green-soft);border:1px solid #CFE0D7;border-radius:6px;padding:1px 5px;letter-spacing:.02em}
+.steps{display:flex;flex-direction:column;gap:9px;counter-reset:s}
+.step{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+.step::before{
+  counter-increment:s;content:counter(s);flex:none;width:18px;height:18px;border-radius:50%;
+  background:var(--green-soft);color:var(--green-deep);font-size:10px;font-weight:700;
+  display:grid;place-items:center;margin-top:1px;
+}
+.step b{color:var(--ink);font-weight:650}
+.aside__note{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
+.aside__mini{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-2);padding:5px 0}
+.aside__mini b{font-variant-numeric:tabular-nums}
+.aside__link{background:none;border:0;color:var(--green);font-size:11.5px;font-weight:650;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* ============ toast / modal ============ */
+.toast-wrap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100% - 28px)}
+.toast{
+  background:#152B23;color:#EFF6F1;border-radius:12px;padding:10px 16px;font-size:12.5px;font-weight:600;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7);display:flex;align-items:center;gap:8px;
+  animation:toastIn .22s ease both;
+}
+.toast--ok{background:#0F5B4A}
+.toast--warn{background:#8A4A14}
+.toast--err{background:#93371C}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal__backdrop{position:absolute;inset:0;background:rgba(14,28,23,.52);backdrop-filter:blur(3px)}
+.modal__card{
+  position:relative;background:var(--surface);border-radius:20px;padding:22px;max-width:360px;width:100%;
+  box-shadow:var(--shadow-lg);animation:toastIn .2s ease both;
+}
+.modal__title{font-size:16px;font-weight:750;letter-spacing:-.02em;margin-bottom:6px}
+.modal__text{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.modal__actions{display:flex;gap:8px;margin-top:18px}
+.modal__actions .btn{flex:1}
+.qrbig{display:grid;place-items:center;gap:8px;margin:14px 0 4px}
+.qrbig canvas{width:216px;height:216px;background:#fff;border-radius:10px;border:1px solid var(--line);padding:6px}
+
+/* footer */
+.foot{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--ink-3);font-size:10.5px;line-height:1.7}
+.foot b{color:var(--ink-2)}
+
+/* ============ responsive ============ */
+@media (max-width:1020px){
+  .layout{grid-template-columns:minmax(0,1fr);padding-top:18px}
+  .aside{position:static;order:2;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .aside__card:first-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .topbar__inner{padding:10px 14px 8px;flex-wrap:wrap;gap:9px}
+  .brand__text small{display:none}
+  .brand__mark{width:32px;height:32px;border-radius:10px}
+  .brand__mark svg{width:18px;height:18px}
+  .brand__text strong{font-size:15.5px}
+  .topbar__right{margin-left:0;order:3}
+  .topbar__right .btn{height:28px;font-size:11px;padding:0 8px;border-radius:8px}
+  .who{display:none}
+  .mode{margin-left:auto;order:2}
+  .mode__btn{padding:6px 12px;font-size:12.5px}
+  .tabs{padding:0 14px;gap:16px}
+  .tab{font-size:13px;padding:8px 0 10px}
+  .layout{padding:14px 14px 80px;gap:18px}
+  .hero{padding:18px 17px 16px;border-radius:18px}
+  .hero__balance{font-size:33px}
+  .hero__qr canvas{width:64px;height:64px}
+  .stats{gap:7px}
+  .stat{padding:9px 10px}
+  .stat__v{font-size:14.5px}
+  .store{padding:12px;gap:11px}
+  .store__tile{width:46px;height:46px;border-radius:13px;font-size:18px}
+  .store__name{font-size:13.5px}
+  .store__meta{gap:0 5px}
+  .store__meta i{display:none}
+  .store__meta span{white-space:nowrap}
+  .store__meta span{font-size:11px}
+  .store__action .btn{height:34px;font-size:12px;padding:0 11px}
+  .picker{grid-template-columns:1fr}
+  .optcards{grid-template-columns:1fr;gap:6px}
+  .optcard{flex-direction:row;align-items:center;gap:8px;padding:10px 12px}
+  .optcard small{display:none}
+  .grid-2{grid-template-columns:1fr}
+  .bg-terms,.req__terms{grid-template-columns:1fr 1fr}
+  .coupon{gap:11px;padding:12px}
+  .coupon__qr canvas{width:68px;height:68px}
+  .aside{grid-template-columns:1fr}
+  .req__actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .req__actions .btn{width:100%;height:42px;flex:none}
+  .req__actions .btn:first-child{grid-column:1 / -1}
+  .hero__foot{font-size:10.5px}
+  .toast-wrap{bottom:14px}
+  .amt input{font-size:17px}
+}
+@media (max-width:390px){
+  .hero__balance{font-size:29px}
+  .stat__k{font-size:10px}
+  .stat__v{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12.5 8 17l4-4"/><path d="M13 13l3.6 3.6a1.8 1.8 0 0 0 2.6-2.5L15 9.5"/>
+          <path d="M8.5 9.5 12 13l1.6-1.6"/><path d="M14.6 6.4 12.2 4l-6 6"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>동네흥정</strong>
+        <small>동네상권 흥정 · 통합포인트</small>
+      </span>
+    </div>
+
+    <div class="mode" role="tablist" aria-label="모드 전환">
+      <button class="mode__btn is-active" role="tab" aria-selected="true" data-act="mode" data-mode="guest" id="modeGuest">손님</button>
+      <button class="mode__btn" role="tab" aria-selected="false" data-act="mode" data-mode="owner" id="modeOwner">사장님<span class="mode__badge" id="ownerBadge" hidden>0</span></button>
+    </div>
+
+    <div class="topbar__right">
+      <span class="who" id="whoChip">김해 단골 · <b>G-1024</b></span>
+      <button class="btn btn--tiny btn--ghost" data-act="reset" id="resetBtn">데모 초기화</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabsNav" aria-label="화면 선택"></nav>
+</header>
+
+<main class="layout">
+  <div class="content">
+    <!-- 손님 · 홈 -->
+    <section class="view is-active" id="viewGuestHome" aria-label="손님 홈"></section>
+
+    <!-- 손님 · 흥정 보내기 -->
+    <section class="view" id="viewGuestForm" aria-label="흥정 보내기">
+      <div class="sec__head">
+        <h2 class="sec__title">흥정 보내기</h2>
+        <span class="sec__sub">사장님이 20분 안에 답해요</span>
+      </div>
+
+      <form class="card card--pad" id="bargainForm" novalidate>
+        <div class="field">
+          <span class="label">어느 매장과 흥정할까요? <small>가맹점 선택</small></span>
+          <div class="picker" id="storePicker"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="partyInput">방문 인원</label>
+            <div class="stepper">
+              <button type="button" data-act="party" data-step="-1" aria-label="인원 줄이기">−</button>
+              <input id="partyInput" type="number" inputmode="numeric" min="1" max="20" value="4" aria-label="방문 인원">
+              <button type="button" data-act="party" data-step="1" aria-label="인원 늘리기">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="visitInput">방문 예정 시각</label>
+            <input class="input" id="visitInput" type="datetime-local" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">제안 유형 <small>하나를 골라주세요</small></span>
+          <div class="optcards" id="typeCards">
+            <label class="optcard"><input type="radio" name="offerType" value="price" checked><b>가격 할인</b><small>몇 % 깎아주세요</small></label>
+            <label class="optcard"><input type="radio" name="offerType" value="service"><b>서비스 메뉴</b><small>사이드·음료 서비스</small></label>
+            <label class="optcard"><input type="radio" name="offerType" value="package"><b>패키지 흥정</b><small>구성·총액 제안</small></label>
+          </div>
+        </div>
+
+        <div id="gateBox"></div>
+
+        <div id="offerFields">
+          <!-- price -->
+          <div data-type="price">
+            <div class="grid-2">
+              <div class="field">
+                <label class="label" for="baseInput">예상 주문 금액</label>
+                <input class="input num" id="baseInput" type="number" inputmode="numeric" min="0" step="1000" value="48000">
+              </div>
+              <div class="field">
+                <label class="label" for="discountInput">희망 할인율 <small id="discountMax">최대 15%</small></label>
+                <input class="input num" id="discountInput" type="number" inputmode="numeric" min="0" max="30" step="1" value="10">
+              </div>
+            </div>
+          </div>
+          <!-- service -->
+          <div data-type="service" hidden>
+            <div class="field">
+              <label class="label" for="serviceInput">받고 싶은 서비스 <small>구체적으로 적을수록 성사가 빨라요</small></label>
+              <textarea class="input" id="serviceInput" placeholder="예) 4명인데 감자튀김 2개 서비스 가능할까요?"></textarea>
+            </div>
+            <div class="field">
+              <label class="label" for="baseInput2">예상 주문 금액</label>
+              <input class="input num" id="baseInput2" type="number" inputmode="numeric" min="0" step="1000" value="48000">
+            </div>
+          </div>
+          <!-- package -->
+          <div data-type="package" hidden>
+            <div class="field">
+              <label class="label" for="packageInput">패키지 구성</label>
+              <textarea class="input" id="packageInput" placeholder="예) 생삼겹 4인분 + 공기밥 4 + 음료 4캔"></textarea>
+            </div>
+            <div class="field">
+              <label class="label" for="packageTotal">제안 총액 <small>이 가격에 해주세요</small></label>
+              <input class="input num" id="packageTotal" type="number" inputmode="numeric" min="0" step="1000" value="60000">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="requestInput">사장님께 한마디 <small>선택</small></label>
+          <input class="input" id="requestInput" type="text" maxlength="80" placeholder="예) 7시 예약 가능하면 좋겠어요. 단골입니다!">
+        </div>
+
+        <div class="field">
+          <label class="check" for="usePoints">
+            <input type="checkbox" id="usePoints">
+            <span>
+              <b>통합포인트로 일부 결제</b>
+              <span>전 가맹점에서 적립·사용되는 포인트예요. 지금 사용 가능 <b id="availPoints">5,400P</b></span>
+            </span>
+          </label>
+          <div id="pointsField" hidden style="margin-top:8px">
+            <div class="row">
+              <input class="input num grow" id="pointsUseInput" type="number" inputmode="numeric" min="0" step="100" value="2000" aria-label="사용할 포인트">
+              <button class="btn btn--ghost" type="button" data-act="pointsAll">전액</button>
+            </div>
+            <p class="hint">성사되면 쿠폰에 포인트가 홀드되고, 방문 결제 때 차감돼요.</p>
+          </div>
+        </div>
+
+        <div class="alert" id="formAlert" role="status"></div>
+
+        <div class="est" id="estimate"></div>
+
+        <div style="margin-top:14px">
+          <button class="btn btn--primary btn--lg btn--block" type="submit" id="sendBtn">이 조건으로 흥정 보내기</button>
+          <p class="hint" style="text-align:center">보낸 뒤 20분 내 응답이 없으면 자동으로 종료되고, 아무것도 결제되지 않아요.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- 손님 · 내 흥정 -->
+    <section class="view" id="viewGuestList" aria-label="내 흥정 내역"></section>
+
+    <!-- 사장님 · 요청함 -->
+    <section class="view" id="viewOwnerInbox" aria-label="사장님 흥정 요청함"></section>
+
+    <!-- 사장님 · 포인트 단말 -->
+    <section class="view" id="viewOwnerPos" aria-label="통합포인트 단말"></section>
+
+    <!-- 사장님 · 운영 설정 -->
+    <section class="view" id="viewOwnerSettings" aria-label="흥정 가드레일 설정">
+      <div class="sec__head">
+        <h2 class="sec__title">흥정 가드레일</h2>
+        <span class="sec__sub">우리 매장 기준으로 자동 적용</span>
+      </div>
+      <div class="card card--pad">
+        <p class="hint" style="margin:0 0 16px">손님이 이 선을 넘는 제안을 보내면 앱이 보내기 전에 막아줘요. 바꾼 설정은 새로 도착하는 흥정부터 적용됩니다.</p>
+        <div class="guard">
+          <div class="guard__top"><span class="guard__k">최대 할인 한도</span><span class="guard__v"><span id="gMaxVal">15</span>%</span></div>
+          <input type="range" id="gMax" min="0" max="30" step="1" value="15" aria-label="최대 할인 한도">
+          <p class="guard__d">이보다 큰 할인 요청은 손님 화면에서 자동으로 조정 안내가 떠요.</p>
+        </div>
+        <div class="guard">
+          <div class="guard__top"><span class="guard__k">응답 제한시간</span><span class="guard__v"><span id="gMinVal">20</span>분</span></div>
+          <input type="range" id="gMin" min="5" max="60" step="5" value="20" aria-label="응답 제한시간">
+          <p class="guard__d">손님이 흥정을 보낸 뒤 답을 기다리는 시간이에요. 지나면 자동 종료됩니다.</p>
+        </div>
+        <div class="guard">
+          <div class="guard__top"><span class="guard__k">최소 주문 금액</span><span class="guard__v"><span id="gOrderVal">30,000</span>원</span></div>
+          <input type="range" id="gOrder" min="0" max="100000" step="5000" value="30000" aria-label="최소 주문 금액">
+          <p class="guard__d">이 금액보다 작은 주문에는 흥정을 받지 않아요.</p>
+        </div>
+        <div class="alert alert--green is-on" style="margin:16px 0 0">
+          <span>손님 화면 미리보기 — <b id="gPreview">최대 15% 할인 · 20분 내 응답 · 최소 주문 30,000원</b></span>
+        </div>
+      </div>
+
+      <div class="card card--pad" style="margin-top:14px">
+        <div class="sec__title" style="font-size:14px;margin-bottom:10px">포인트 운영 정보</div>
+        <div class="settle">
+          <div class="settle__row"><span>기본 적립률</span><b id="gRate">3%</b></div>
+          <div class="settle__row"><span>포인트 가치</span><b>1P = 1원</b></div>
+          <div class="settle__row"><span>사용 범위</span><b>동네흥정 전 가맹점</b></div>
+          <div class="settle__row"><span>정산 수수료</span><b>받은 포인트의 2.9%</b></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="aside" aria-label="데모 안내">
+    <div class="aside__card">
+      <div class="aside__title">데모 시나리오 <span>3분</span></div>
+      <div class="steps">
+        <div class="step"><span><b>손님 모드</b>에서 매장을 고르고 흥정을 보내 보세요.</span></div>
+        <div class="step"><span>상단 <b>사장님</b>으로 바꾸면 방금 보낸 요청이 남은 시간과 함께 도착해 있어요.</span></div>
+        <div class="step"><span><b>[수락]</b> 또는 <b>[역제안]</b>을 눌러 응답해 보세요.</span></div>
+        <div class="step"><span>다시 <b>손님</b>으로 오면 확정 QR 쿠폰과 홀드된 포인트가 보여요.</span></div>
+        <div class="step"><span>사장님 모드 <b>포인트 단말</b>에서 적립·사용과 가맹점 간 정산을 확인하세요.</span></div>
+      </div>
+      <p class="aside__note">모든 상태는 이 브라우저(localStorage)에만 저장되는 시안입니다. 실제 결제·정산·문자는 연동되지 않아요.</p>
+    </div>
+
+    <div class="aside__card">
+      <div class="aside__title">동네 통합포인트 현황</div>
+      <div class="aside__mini"><span>내 사용 가능</span><b id="asideBal">5,400P</b></div>
+      <div class="aside__mini"><span>가맹점 4곳 합계 발행</span><b id="asideIssued">9,000P</b></div>
+      <div class="aside__mini"><span>타 매장 포인트 결제</span><b id="asideCross">2,600P</b></div>
+      <p class="aside__note">적립은 매장이, 사용은 손님이 어디서든. 가맹점 간 차액은 다음 정산일에 상계됩니다.</p>
+    </div>
+
+    <div class="aside__card">
+      <div class="aside__title">김해 파일럿 상권</div>
+      <p class="tiny" style="color:var(--ink-3);line-height:1.6">삼계동 먹자골목 · 해반천 카페거리 4개 매장을 예시로 구성했습니다. 실제 상호가 아닌 시안용 가맹점입니다.</p>
+      <p class="aside__note" style="border-top:0;padding-top:0;margin-top:8px">시안 v1.0 · 2026-12</p>
+    </div>
+  </aside>
+</main>
+
+<p class="foot"><b>동네흥정 시안</b> — 손님 제안형 흥정과 동네 통합포인트를 한 화면에서 확인하는 인터랙티브 프로토타입입니다. 매장·고객·거래 데이터는 모두 예시이며, 화면 상태는 브라우저에만 저장됩니다.</p>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-act="closeModal"></div>
+  <div class="modal__card" id="modalCard"></div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   동네흥정 — 손님 제안형 흥정 + 동네 통합포인트 프로토타입 (단일 파일)
+   · 외부 CDN/라이브러리 없음, 상태는 localStorage 에 저장
+   ===================================================================== */
+
+const STORAGE_KEY = "dongne-heungjeong:v1";
+const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+const FEE_RATE = 0.029;      // 플랫폼 정산 수수료
+const COUPON_HOLD_MIN = 30;  // 쿠폰 확정 후 노쇼 판정 유예(분)
+
+const STORES = [
+  { id:"samgye", name:"삼계동 돼지고기집", cat:"한식·고기", short:"돈", tone:"#7C3220",
+    area:"김해 삼계동", rate:3, avgOrder:48000, negotiable:true,
+    menu:"숯불 생삼겹 1인 15,000원", note:"4인 이상 예약 환영" },
+  { id:"cafe", name:"해반천 로스터리 카페", cat:"카페·디저트", short:"커", tone:"#6B4A2E",
+    area:"김해 해반천", rate:5, avgOrder:14000, negotiable:true,
+    menu:"핸드드립 6,500원 · 스콘 4,500원", note:"원두 직접 로스팅" },
+  { id:"burger", name:"동네 수제버거", cat:"양식·버거", short:"버", tone:"#2F5D3A",
+    area:"김해 내외동", rate:4, avgOrder:22000, negotiable:true,
+    menu:"수제버거 세트 13,000원", note:"감자튀김 수제" },
+  { id:"bakery", name:"아침반찬 & 베이커리", cat:"반찬·베이커리", short:"빵", tone:"#9A6F1E",
+    area:"김해 삼계동", rate:2, avgOrder:18000, negotiable:false,
+    menu:"반찬 3종 세트 12,000원", note:"포인트 전용 매장" }
+];
+const storeById = (id) => STORES.find(s => s.id === id) || STORES[0];
+
+const DEFAULT_GUARD = {
+  samgye:{ maxDiscount:15, responseMin:20, minOrder:30000 },
+  cafe:{ maxDiscount:10, responseMin:10, minOrder:8000 },
+  burger:{ maxDiscount:12, responseMin:15, minOrder:15000 },
+  bakery:{ maxDiscount:0,  responseMin:10, minOrder:0 }
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const won = (n) => Number(n || 0).toLocaleString("ko-KR");
+const pct = (n) => String(n).replace(/\.0$/, "");
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const pad2 = (n) => String(n).padStart(2, "0");
+
+function dParts(iso) {
+  const d = new Date(iso);
+  return { d, y:d.getFullYear(), m:d.getMonth() + 1, day:d.getDate(), w:WEEK[d.getDay()], h:d.getHours(), mi:d.getMinutes() };
+}
+function fmtDT(iso) {
+  const p = dParts(iso);
+  return `${p.m}월 ${p.day}일 (${p.w}) ${pad2(p.h)}:${pad2(p.mi)}`;
+}
+function fmtDateShort(iso) {
+  const p = dParts(iso);
+  return `${p.m}/${p.day}`;
+}
+function fmtClock(iso) {
+  const p = dParts(iso);
+  return `${pad2(p.h)}:${pad2(p.mi)}`;
+}
+function toLocalInput(iso) {
+  const p = dParts(iso);
+  return `${p.y}-${pad2(p.m)}-${pad2(p.day)}T${pad2(p.h)}:${pad2(p.mi)}`;
+}
+function remainText(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  return h > 0 ? `${h}시간 ${pad2(m)}분` : `${pad2(m)}:${pad2(ss)}`;
+}
+function randomCode(prefix) {
+  const n = Math.floor(1000 + Math.random() * 9000);
+  return `${prefix}-${n}`;
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+/* ---------------- state ---------------- */
+let state = null;
+const ui = {
+  mode: "guest",
+  tab: { guest:"home", owner:"inbox" },
+  guestStore: "samgye",
+  ownerStore: "samgye",
+  posCustomer: "G-1024",
+  posMode: "earn",
+  amount: 25000,
+  lastReceipt: null
+};
+
+function baseState() {
+  const now = Date.now();
+  const DAY = 86400000;
+  const at = (d) => new Date(now - d * DAY).toISOString();
+  // 시드 쿠폰의 방문 시각: 내일 오후로 고정
+  const seedVisit = (h, mi) => {
+    const d = new Date(now + DAY);
+    d.setHours(h, mi, 0, 0);
+    return d.toISOString();
+  };
+
+  return {
+    version: 1,
+    guard: JSON.parse(JSON.stringify(DEFAULT_GUARD)),
+    seq: 1043,
+    customers: [
+      {
+        id:"G-1024", name:"김해 단골", phone:"010-6207-1024",
+        balance: 5400, held: 1000,
+        lots: [
+          { storeId:"samgye", total:5000, remaining:3200, at: at(8) },
+          { storeId:"cafe",   total:4000, remaining:3200, at: at(5) }
+        ],
+        txs: [
+          { at: at(8), type:"earn", storeId:"samgye", points:5000, note:"숯불 생삼겹 4인 결제" },
+          { at: at(5), type:"earn", storeId:"cafe",   points:4000, note:"원두 1kg · 스콘 4개" },
+          { at: at(3), type:"use",  storeId:"burger", points:1800, note:"수제버거 세트 3개",
+            alloc:[{ storeId:"samgye", points:1800 }] },
+          { at: at(2), type:"use",  storeId:"burger", points:800,  note:"감자튀김 추가",
+            alloc:[{ storeId:"cafe", points:800 }] },
+          { at: at(1), type:"hold", storeId:"samgye", points:1000, note:"흥정 쿠폰 확정 홀드 (B-1042)" }
+        ]
+      },
+      {
+        id:"G-2044", name:"창원 직장인", phone:"010-3311-2044",
+        balance: 3200, held: 0,
+        lots: [{ storeId:"cafe", total:3200, remaining:3200, at: at(2) }],
+        txs: [{ at: at(2), type:"earn", storeId:"cafe", points:3200, note:"주말 브런치 결제" }]
+      },
+      {
+        id:"G-3311", name:"내외동 주부", phone:"010-7788-3311",
+        balance: 1500, held: 0,
+        lots: [{ storeId:"bakery", total:1500, remaining:1500, at: at(6) }],
+        txs: [{ at: at(6), type:"earn", storeId:"bakery", points:1500, note:"반찬 세트 결제" }]
+      }
+    ],
+    bargains: [
+      {
+        id:"B-1042", storeId:"samgye", customerId:"G-1024",
+        party:4, visitAt: seedVisit(19, 0),
+        type:"price", baseAmount:48000, discountPct:10, requestText:"7시쯤 갈 것 같아요. 단골이에요!",
+        usePoints:true, pointsToUse:1000,
+        status:"accepted", createdAt: at(1), deadline: now - DAY + 1200000,
+        acceptedAt: at(1),
+        coupon:{ code:"DN-4821", plan:{ type:"price", discountPct:10, baseAmount:48000 }, pointsHeld:1000,
+                 validUntil: new Date(new Date(seedVisit(19, 0)).getTime() + 3 * 3600000).toISOString() },
+        log:[{ at: at(1), text:"손님이 흥정을 보냈어요." }, { at: at(1), text:"사장님이 10% 할인으로 수락했어요." }]
+      },
+      {
+        id:"B-1036", storeId:"burger", customerId:"G-1024",
+        party:2, visitAt: at(2), type:"service", baseAmount:22000,
+        requestText:"감자튀김 1개 서비스 가능할까요?", usePoints:false, pointsToUse:0,
+        status:"rejected", createdAt: at(3), deadline: now - 3 * DAY + 900000,
+        rejectReason:"점심 피크 시간이라 서비스가 어려워요. 다음에 봬요!",
+        log:[{ at: at(3), text:"손님이 서비스를 요청했어요." }, { at: at(2), text:"사장님이 정중히 거절했어요." }]
+      },
+      {
+        id:"B-1029", storeId:"cafe", customerId:"G-1024",
+        party:2, visitAt: at(4), type:"package", baseAmount:18000,
+        packageText:"아메리카노 2 + 스콘 2", packageTotal:18000,
+        usePoints:false, pointsToUse:0,
+        status:"used", createdAt: at(5), deadline: now - 5 * DAY + 600000,
+        acceptedAt: at(5),
+        coupon:{ code:"DN-3310", plan:{ type:"package", packageTotal:18000, baseAmount:18000 }, pointsHeld:0,
+                 validUntil: at(4) },
+        log:[{ at: at(5), text:"패키지 흥정이 성사됐어요." }, { at: at(4), text:"방문해서 쿠폰을 사용했어요." }]
+      }
+    ]
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return baseState();
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.bargains) || !Array.isArray(parsed.customers)) return baseState();
+    if (!parsed.guard) parsed.guard = JSON.parse(JSON.stringify(DEFAULT_GUARD));
+    return parsed;
+  } catch (e) {
+    return baseState();
+  }
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 저장 불가 환경 무시 */ }
+}
+
+/* ---------------- model helpers ---------------- */
+const me = () => state.customers.find(c => c.id === "G-1024");
+const custById = (id) => state.customers.find(c => c.id === id) || me();
+const guardOf = (storeId) => state.guard[storeId] || { maxDiscount:10, responseMin:15, minOrder:0 };
+const activeOffer = (b) => (b.status === "countered" && b.counter) ? b.counter : b;
+
+function offerTitle(plan) {
+  if (plan.type === "price") return `${plan.discountPct}% 가격 할인`;
+  if (plan.type === "service") return "서비스 메뉴 제공";
+  return "패키지 흥정";
+}
+function offerDetail(plan) {
+  if (plan.type === "price") return `예상 주문 ${won(plan.baseAmount)}원에서 ${plan.discountPct}% 할인`;
+  if (plan.type === "service") return plan.text || "서비스 메뉴 요청";
+  return `${plan.packageText || "패키지"} · 제안 총액 ${won(plan.packageTotal)}원`;
+}
+function offerBase(plan) {
+  if (plan.type === "price") return Number(plan.baseAmount || 0);
+  if (plan.type === "service") return Number(plan.baseAmount || 0);
+  return Number(plan.packageTotal || 0);
+}
+function offerSaving(b) {
+  const plan = activeOffer(b);
+  let save = 0;
+  if (plan.type === "price") save = Math.round(offerBase(plan) * Number(plan.discountPct || 0) / 100);
+  if (plan.type === "package") save = Math.max(0, Number(plan.baseAmount || plan.packageTotal || 0) - Number(plan.packageTotal || 0));
+  return save;
+}
+function offerPay(b) {
+  const plan = activeOffer(b);
+  const base = offerBase(plan);
+  const save = plan.type === "price" ? Math.round(base * Number(plan.discountPct || 0) / 100) : offerSaving(b);
+  const pts = b.usePoints ? Number(b.pointsToUse || 0) : 0;
+  return Math.max(0, base - save - pts);
+}
+function statusMeta(status) {
+  const map = {
+    pending:   { label:"응답 대기", cls:"chip--amber" },
+    countered: { label:"역제안 도착", cls:"chip--terra" },
+    accepted:  { label:"수락됨 · 쿠폰", cls:"chip--green" },
+    used:      { label:"사용 완료", cls:"chip--slate" },
+    rejected:  { label:"거절됨", cls:"chip--line" },
+    expired:   { label:"응답 만료", cls:"chip--line" },
+    canceled:  { label:"손님 취소", cls:"chip--line" }
+  };
+  return map[status] || map.pending;
+}
+function pendingFor(storeId) {
+  return state.bargains.filter(b => b.status === "pending" && (!storeId || b.storeId === storeId));
+}
+function counteredFor() {
+  return state.bargains.filter(b => b.status === "countered");
+}
+
+/* ---------------- toast / modal ---------------- */
+function toast(msg, kind = "ok") {
+  const wrap = $("#toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast" + (kind === "ok" ? " toast--ok" : kind === "err" ? " toast--err" : kind === "warn" ? " toast--warn" : "");
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.transition = "opacity .25s"; el.style.opacity = "0"; setTimeout(() => el.remove(), 260); }, 2400);
+}
+function openModal(html) {
+  $("#modalCard").innerHTML = html;
+  $("#modal").hidden = false;
+}
+function closeModal() { $("#modal").hidden = true; $("#modalCard").innerHTML = ""; }
+
+/* ---------------- QR (시안용 패턴) ---------------- */
+function hash32(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function drawQR(canvas, code) {
+  if (!canvas || !canvas.getContext) return;
+  const N = 25, cell = 8, quiet = 3, size = (N + quiet * 2) * cell;
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#14251F";
+  const rnd = mulberry32(hash32(String(code)));
+  const grid = Array.from({ length:N }, () => Array(N).fill(false));
+  const inFinder = (r, c) => (r < 8 && c < 8) || (r < 8 && c > N - 9) || (r > N - 9 && c < 8);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!inFinder(r, c)) grid[r][c] = rnd() < 0.46;
+  for (let i = 8; i < N - 8; i++) { grid[6][i] = i % 2 === 0; grid[i][6] = i % 2 === 0; }
+  const finder = (r0, c0) => {
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      const edge = r === 0 || r === 6 || c === 0 || c === 6;
+      const core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+      grid[r0 + r][c0 + c] = edge || core;
+    }
+  };
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (!grid[r][c]) continue;
+    ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+  }
+}
+
+/* ---------------- navigation ---------------- */
+const TABS = {
+  guest: [
+    { id:"home", label:"홈" },
+    { id:"form", label:"흥정 보내기" },
+    { id:"list", label:"내 흥정" }
+  ],
+  owner: [
+    { id:"inbox", label:"흥정 요청함" },
+    { id:"pos", label:"포인트 단말" },
+    { id:"settings", label:"운영 설정" }
+  ]
+};
+function setMode(mode) {
+  ui.mode = mode;
+  if (mode === "owner" && state) ui.ownerStore = ui.ownerStore || STORES[0].id;
+  syncChrome();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function setTab(id) {
+  const allowed = TABS[ui.mode].map(t => t.id);
+  ui.tab[ui.mode] = allowed.includes(id) ? id : allowed[0];
+  syncChrome();
+  render();
+}
+function syncChrome() {
+  $$(".mode__btn").forEach(btn => {
+    const on = btn.dataset.mode === ui.mode;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  $("#whoChip").innerHTML = ui.mode === "guest"
+    ? `김해 단골 · <b>G-1024</b>`
+    : `${esc(storeById(ui.ownerStore).name)} · <b>사장님</b>`;
+
+  const tabs = TABS[ui.mode];
+  const nav = $("#tabsNav");
+  nav.innerHTML = tabs.map(t => {
+    const on = ui.tab[ui.mode] === t.id;
+    let count = "";
+    if (t.id === "list") {
+      const n = counteredFor().length;
+      if (n) count = `<span class="tab__count">${n}</span>`;
+    }
+    if (t.id === "inbox") {
+      const n = pendingFor().length;
+      if (n) count = `<span class="tab__count">${n}</span>`;
+    }
+    return `<button class="tab${on ? " is-active" : ""}" role="tab" aria-selected="${on}" data-act="tab" data-tab="${t.id}">${t.label}${count}</button>`;
+  }).join("");
+
+  const badge = $("#ownerBadge");
+  const pn = pendingFor().length;
+  badge.hidden = pn === 0;
+  badge.textContent = String(pn);
+}
+
+/* ---------------- render ---------------- */
+function render() {
+  const viewMap = {
+    "guest:home": "viewGuestHome",
+    "guest:form": "viewGuestForm",
+    "guest:list": "viewGuestList",
+    "owner:inbox": "viewOwnerInbox",
+    "owner:pos": "viewOwnerPos",
+    "owner:settings": "viewOwnerSettings"
+  };
+  $$(".view").forEach(v => v.classList.remove("is-active"));
+  const key = ui.mode + ":" + ui.tab[ui.mode];
+  const el = document.getElementById(viewMap[key]);
+  if (el) el.classList.add("is-active");
+
+  if (ui.mode === "guest" && ui.tab.guest === "home") renderGuestHome();
+  if (ui.mode === "guest" && ui.tab.guest === "form") renderGuestForm();
+  if (ui.mode === "guest" && ui.tab.guest === "list") renderGuestList();
+  if (ui.mode === "owner" && ui.tab.owner === "inbox") renderOwnerInbox();
+  if (ui.mode === "owner" && ui.tab.owner === "pos") renderOwnerPos();
+  if (ui.mode === "owner" && ui.tab.owner === "settings") renderOwnerSettings();
+
+  syncChrome();
+  renderAside();
+  updateCountdowns();
+}
+
+function renderAside() {
+  const c = me();
+  const issued = STORES.reduce((sum, s) => sum + issuedPoints(s.id), 0);
+  let cross = 0;
+  state.customers.forEach(cu => (cu.txs || []).forEach(tx => {
+    if (tx.type === "use" && Array.isArray(tx.alloc)) tx.alloc.forEach(a => { if (a.storeId !== tx.storeId) cross += a.points; });
+  }));
+  const b = $("#asideBal"), i = $("#asideIssued"), x = $("#asideCross");
+  if (b) b.textContent = won(c.balance) + "P";
+  if (i) i.textContent = won(issued) + "P";
+  if (x) x.textContent = won(cross) + "P";
+}
+
+/* ---------------- 손님 · 홈 ---------------- */
+function renderGuestHome() {
+  const host = $("#viewGuestHome");
+  const c = me();
+  const monthAgo = Date.now() - 30 * 86400000;
+  const monthEarn = (c.txs || []).filter(t => t.type === "earn" && new Date(t.at).getTime() >= monthAgo).reduce((s, t) => s + t.points, 0);
+  const monthUse = (c.txs || []).filter(t => (t.type === "use" || t.type === "hold") && new Date(t.at).getTime() >= monthAgo).reduce((s, t) => s + t.points, 0);
+
+  const heroStores = STORES.map(s => `<span class="hero__store" style="background:${s.tone}" title="${esc(s.name)}">${s.short}</span>`).join("");
+
+  const history = (c.txs || []).slice().reverse().slice(0, 6).map(t => {
+    const s = storeById(t.storeId);
+    const isPlus = t.type === "earn";
+    const label = t.type === "earn" ? "적립" : t.type === "use" ? "사용" : t.type === "hold" ? "홀드" : "홀드 해제";
+    const sign = isPlus ? "+" : t.type === "hold" ? "−" : "−";
+    const color = isPlus ? "var(--green-deep)" : t.type === "hold" ? "var(--slate)" : "var(--terra)";
+    return `<li class="row" style="padding:10px 0;border-bottom:1px solid var(--line-2);gap:10px">
+      <span class="bg-tile" style="width:30px;height:30px;border-radius:9px;font-size:11px;background:${s.tone}">${s.short}</span>
+      <span class="grow" style="min-width:0">
+        <span style="display:block;font-size:12.5px;font-weight:650;letter-spacing:-.01em">${esc(s.name)} <span class="tiny muted">${label}</span></span>
+        <span style="display:block;font-size:10.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.note || "")}</span>
+      </span>
+      <span class="num" style="font-size:12.5px;font-weight:700;color:${color};white-space:nowrap">${sign}${won(t.points)}P</span>
+      <span class="tiny muted num" style="white-space:nowrap">${fmtDateShort(t.at)}</span>
+    </li>`;
+  }).join("");
+
+  const stores = STORES.map(s => {
+    const g = guardOf(s.id);
+    const tags = s.negotiable
+      ? `<span class="chip chip--green">흥정 가능</span><span class="chip chip--line">최대 ${g.maxDiscount}%</span><span class="chip chip--line">${g.responseMin}분 응답</span>`
+      : `<span class="chip chip--slate">포인트 전용</span><span class="chip chip--line">흥정 미운영</span>`;
+    return `<article class="store">
+      <span class="store__tile" style="background:${s.tone}">${s.short}</span>
+      <div class="store__body">
+        <div class="store__name">${esc(s.name)}</div>
+        <div class="store__meta"><span>${esc(s.cat)}</span><i>·</i><span>${esc(s.area)}</span><i>·</i><span>${esc(s.menu)}</span></div>
+        <div class="store__tags">${tags}</div>
+      </div>
+      <div class="store__action">
+        <span class="store__rate">적립 ${s.rate}%</span>
+        ${s.negotiable
+          ? `<button class="btn btn--primary btn--tiny" data-act="goBargain" data-store="${s.id}">흥정하기</button>`
+          : `<button class="btn btn--ghost btn--tiny" data-act="infoBakery" data-store="${s.id}">포인트만</button>`}
+      </div>
+    </article>`;
+  }).join("");
+
+  host.innerHTML = `
+    <section class="sec">
+      <div class="hero">
+        <div class="hero__top">
+          <div>
+            <div class="hero__label">내 동네 통합포인트</div>
+            <div class="hero__balance num">${won(c.balance)}<span>P</span></div>
+            <div class="hero__chips">
+              <span class="chip chip--on">사용 가능 <b>${won(c.balance)}P</b></span>
+              <span class="chip chip--on">흥정 홀드 <b>${won(c.held)}P</b></span>
+              <span class="chip chip--on">1P = 1원</span>
+            </div>
+          </div>
+          <div class="hero__qr" id="heroQrBox">
+            <canvas id="heroQr" aria-label="내 포인트 QR"></canvas>
+            <small>매장 결제용</small>
+          </div>
+        </div>
+        <div class="hero__foot">
+          <span>적립한 포인트를 <b>가맹점 4곳 어디서나</b> 사용할 수 있어요</span>
+          <span class="hero__stores">${heroStores}</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat__k">이번 달 적립</div><div class="stat__v num">+${won(monthEarn)}<small>P</small></div></div>
+        <div class="stat"><div class="stat__k">이번 달 사용·홀드</div><div class="stat__v num" style="color:var(--terra)">−${won(monthUse)}<small>P</small></div></div>
+        <div class="stat"><div class="stat__k">보유 총액</div><div class="stat__v num">${won(c.balance + c.held)}<small>P</small></div></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec__head">
+        <h2 class="sec__title">동네 가맹점</h2>
+        <span class="sec__sub">김해 삼계동 · 해반천 상권 4곳</span>
+      </div>
+      <div class="stores">${stores}</div>
+    </section>
+
+    <section class="sec">
+      <div class="sec__head">
+        <h2 class="sec__title">포인트 내역</h2>
+        <button class="aside__link" data-act="tab" data-tab="list">내 흥정 보기</button>
+      </div>
+      <div class="card card--pad" style="padding:6px 16px 8px">
+        <ul>${history || `<li class="muted tiny" style="padding:16px 0">아직 포인트 내역이 없어요.</li>`}</ul>
+      </div>
+    </section>`;
+
+  const cv = $("#heroQr");
+  if (cv) drawQR(cv, c.id);
+}
+
+function issuedPoints(storeId) {
+  let sum = 0;
+  state.customers.forEach(cu => (cu.txs || []).forEach(tx => { if (tx.type === "earn" && tx.storeId === storeId) sum += tx.points; }));
+  return sum;
+}
+
+/* ---------------- 손님 · 흥정 보내기 ---------------- */
+function selectedStore() { return storeById(ui.guestStore); }
+
+function renderGuestForm() {
+  const c = me();
+  const store = selectedStore();
+  const g = guardOf(store.id);
+  const avail = c.balance;
+
+  // 가맹점 선택 카드
+  $("#storePicker").innerHTML = STORES.map(s => {
+    const on = s.id === ui.guestStore;
+    return `<button type="button" class="pick${on ? " is-on" : ""}${s.negotiable ? "" : " is-off"}"
+        data-act="pickStore" data-store="${s.id}" aria-pressed="${on}">
+      <span class="pick__tile" style="background:${s.tone}">${s.short}</span>
+      <span style="min-width:0">
+        <span class="pick__t" style="display:block">${esc(s.name)}</span>
+        <span class="pick__s">${s.negotiable ? `최대 ${guardOf(s.id).maxDiscount}% · 적립 ${s.rate}%` : "흥정 미운영 · 적립만"}</span>
+      </span>
+    </button>`;
+  }).join("");
+
+  // 가드레일 안내
+  $("#gateBox").innerHTML = store.negotiable
+    ? `<div class="alert alert--green is-on" style="margin-bottom:14px">
+        <span><b>${esc(store.name)}</b> 흥정 기준 — 최대 <b>${g.maxDiscount}%</b> 할인 · <b>${g.responseMin}분</b> 내 응답 · 최소 주문 <b>${won(g.minOrder)}원</b></span>
+      </div>`
+    : `<div class="alert is-on" style="margin-bottom:14px">
+        <span><b>${esc(store.name)}</b>은 포인트 전용 매장이라 흥정을 받지 않아요. 다른 매장을 골라주세요.</span>
+      </div>`;
+
+  $("#discountMax").textContent = `최대 ${g.maxDiscount}%`;
+  $("#availPoints").textContent = won(avail) + "P";
+  const baseInput = $("#baseInput");
+  if (baseInput && !baseInput.dataset.touched) baseInput.value = String(store.avgOrder);
+  const base2 = $("#baseInput2");
+  if (base2 && !base2.dataset.touched) base2.value = String(store.avgOrder);
+  const discount = $("#discountInput");
+  if (discount) { discount.max = String(Math.max(0, g.maxDiscount)); if (Number(discount.value) > g.maxDiscount) discount.value = String(g.maxDiscount); }
+  $("#sendBtn").disabled = !store.negotiable;
+
+  updateOfferFields();
+  updateEstimate();
+}
+
+function offerType() {
+  const el = $('input[name="offerType"]:checked');
+  return el ? el.value : "price";
+}
+function updateOfferFields() {
+  const t = offerType();
+  $$("#offerFields [data-type]").forEach(d => { d.hidden = d.dataset.type !== t; });
+}
+function readFormNumbers() {
+  const t = offerType();
+  const store = selectedStore();
+  const g = guardOf(store.id);
+  let baseAmount = 0, discountPct = 0, packageTotal = 0;
+  if (t === "price") {
+    baseAmount = Number($("#baseInput").value || 0);
+    discountPct = Number($("#discountInput").value || 0);
+  } else if (t === "service") {
+    baseAmount = Number($("#baseInput2").value || 0);
+  } else {
+    packageTotal = Number($("#packageTotal").value || 0);
+    baseAmount = store.avgOrder;
+  }
+  const usePts = $("#usePoints").checked;
+  const pts = usePts ? clamp(Number($("#pointsUseInput").value || 0), 0, me().balance) : 0;
+  return { type:t, baseAmount, discountPct, packageTotal, usePoints:usePts, pointsToUse:pts, guard:g };
+}
+function updateEstimate() {
+  const d = readFormNumbers();
+  const base = d.type === "package" ? d.packageTotal : d.baseAmount;
+  const save = d.type === "price" ? Math.round(base * d.discountPct / 100) : 0;
+  const pay = Math.max(0, base - save - d.pointsToUse);
+  const rows = [
+    { k: d.type === "package" ? "제안 총액" : "예상 주문 금액", v: `${won(base)}원` }
+  ];
+  if (d.type === "price") rows.push({ k: `할인 ${d.discountPct}%`, v: `−${won(save)}원` });
+  if (d.type === "service") rows.push({ k: "서비스", v: "사장님 재량" });
+  if (d.pointsToUse > 0) rows.push({ k: "통합포인트", v: `−${won(d.pointsToUse)}원` });
+  $("#estimate").innerHTML = `
+    ${rows.map(r => `<div class="est__row"><span>${r.k}</span><b class="num">${r.v}</b></div>`).join("")}
+    <div class="est__total"><span>예상 결제 금액</span><b class="num">${won(pay)}<small>원</small></b></div>
+    <p class="hint" style="margin-top:6px">사장님이 수락하면 이 조건으로 쿠폰이 확정돼요.</p>`;
+}
+
+function formAlert(msg) {
+  const box = $("#formAlert");
+  if (!msg) { box.classList.remove("is-on"); box.innerHTML = ""; return; }
+  box.classList.add("is-on");
+  box.innerHTML = `<span>${msg}</span>`;
+}
+
+function sendBargain() {
+  const store = selectedStore();
+  const c = me();
+  formAlert("");
+
+  if (!store.negotiable) {
+    formAlert("이 매장은 흥정을 운영하지 않아요. 다른 매장을 골라주세요.");
+    return;
+  }
+  const party = clamp(Number($("#partyInput").value || 0), 1, 20);
+  const visitVal = $("#visitInput").value;
+  if (!visitVal) { formAlert("방문 예정 시각을 입력해 주세요."); $("#visitInput").focus(); return; }
+  const visitAt = new Date(visitVal).toISOString();
+  if (new Date(visitVal).getTime() < Date.now() - 60000) {
+    formAlert("방문 시각이 이미 지났어요. 앞으로의 시간을 골라주세요."); return;
+  }
+
+  const d = readFormNumbers();
+  const g = d.guard;
+
+  if (d.type === "price") {
+    if (!(d.baseAmount > 0)) { formAlert("예상 주문 금액을 입력해 주세요."); return; }
+    if (d.discountPct > g.maxDiscount) {
+      formAlert(`이 매장은 최대 <b>${g.maxDiscount}%</b>까지만 흥정을 받아요. 할인율을 <b>${g.maxDiscount}%</b>로 조정하면 바로 보낼 수 있어요.`);
+      $("#discountInput").value = String(g.maxDiscount);
+      return;
+    }
+    if (d.discountPct <= 0) { formAlert("할인율을 1% 이상 입력해 주세요."); return; }
+  }
+  if (d.type === "service") {
+    const txt = $("#serviceInput").value.trim();
+    if (txt.length < 2) { formAlert("받고 싶은 서비스를 적어 주세요. 예) 감자튀김 1개 서비스"); $("#serviceInput").focus(); return; }
+    if (!(d.baseAmount > 0)) { formAlert("예상 주문 금액을 입력해 주세요."); return; }
+  }
+  if (d.type === "package") {
+    const txt = $("#packageInput").value.trim();
+    if (txt.length < 2) { formAlert("패키지 구성을 적어 주세요."); $("#packageInput").focus(); return; }
+    if (!(d.packageTotal > 0)) { formAlert("제안 총액을 입력해 주세요."); return; }
+  }
+  if (g.minOrder > 0 && d.type !== "package" && d.baseAmount < g.minOrder) {
+    formAlert(`이 매장의 최소 주문 금액은 <b>${won(g.minOrder)}원</b>이에요. 예상 주문 금액을 올려 주세요.`); return;
+  }
+  if (d.usePoints && d.pointsToUse > c.balance) {
+    formAlert(`사용 가능 포인트는 <b>${won(c.balance)}P</b>예요. 금액을 줄여 주세요.`); return;
+  }
+
+  const now = Date.now();
+  const bargain = {
+    id: "B-" + (++state.seq),
+    storeId: store.id,
+    customerId: c.id,
+    party,
+    visitAt,
+    type: d.type,
+    baseAmount: d.baseAmount || store.avgOrder,
+    discountPct: d.type === "price" ? d.discountPct : 0,
+    requestText: $("#requestInput").value.trim(),
+    packageText: d.type === "package" ? $("#packageInput").value.trim() : "",
+    packageTotal: d.type === "package" ? d.packageTotal : 0,
+    serviceText: d.type === "service" ? $("#serviceInput").value.trim() : "",
+    usePoints: d.usePoints,
+    pointsToUse: d.pointsToUse,
+    status: "pending",
+    createdAt: new Date(now).toISOString(),
+    deadline: now + g.responseMin * 60000,
+    log: [{ at: new Date(now).toISOString(), text: "손님이 흥정을 보냈어요." }]
+  };
+  state.bargains.unshift(bargain);
+  save();
+
+  // 폼 초기화 (매장·유형은 유지)
+  $("#requestInput").value = "";
+  $("#serviceInput").value = "";
+  $("#packageInput").value = "";
+  $("#usePoints").checked = false;
+  $("#pointsField").hidden = true;
+
+  setTab("list");
+  toast(`${store.name}에 흥정을 보냈어요 · ${g.responseMin}분 내 응답`, "ok");
+  flash(`[data-bargain="${bargain.id}"]`);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function flash(sel) {
+  const el = $(sel);
+  if (!el) return;
+  el.style.transition = "box-shadow .4s";
+  el.style.boxShadow = "0 0 0 3px rgba(201,79,43,.35)";
+  setTimeout(() => { el.style.boxShadow = ""; }, 1300);
+}
+
+/* ---------------- 손님 · 내 흥정 ---------------- */
+function renderGuestList() {
+  const host = $("#viewGuestList");
+  const c = me();
+  const mine = state.bargains.filter(b => b.customerId === c.id);
+  const LIVE = ["pending", "countered", "accepted"];
+  const live = mine.filter(b => LIVE.includes(b.status));
+  const done = mine.filter(b => !LIVE.includes(b.status));
+
+  host.innerHTML = `
+    <div class="sec__head">
+      <h2 class="sec__title">내 흥정</h2>
+      <span class="sec__sub">진행 중 ${live.length}건 · 지난 흥정 ${done.length}건</span>
+    </div>
+    <div class="bargains" id="liveList">
+      ${live.length ? live.map(b => bargainCard(b, true)).join("") : `
+        <div class="empty"><b>진행 중인 흥정이 없어요</b>
+          가맹점을 골라 가격이나 서비스를 제안해 보세요.<br>
+          <button class="btn btn--primary btn--tiny" style="margin-top:10px" data-act="tab" data-tab="form">흥정 보내러 가기</button>
+        </div>`}
+    </div>
+    ${done.length ? `
+      <div class="sec__head" style="margin-top:24px">
+        <h2 class="sec__title" style="font-size:14px">지난 흥정</h2>
+        <span class="sec__sub">사용 완료 · 거절 · 만료</span>
+      </div>
+      <div class="bargains">${done.map(b => bargainCard(b, false)).join("")}</div>` : ""}
+  `;
+
+  $$("#viewGuestList canvas[data-qr]").forEach(cv => drawQR(cv, cv.dataset.qr));
+  updateCountdowns();
+}
+
+function bargainCard(b, isLive) {
+  const s = storeById(b.storeId);
+  const meta = statusMeta(b.status);
+  const plan = activeOffer(b);
+  const coupon = b.coupon;
+
+  const terms = [
+    { k:"방문", v: fmtDT(b.visitAt) },
+    { k:"인원", v: `${b.party}명` },
+    { k:"제안", v: offerTitle(plan) },
+    { k:"예상 결제", v: `${won(offerPay(b))}원` }
+  ];
+  const termsHtml = terms.map(t => `<div class="term"><div class="term__k">${t.k}</div><div class="term__v num">${esc(t.v)}</div></div>`).join("");
+
+  let body = "";
+
+  if (b.status === "pending") {
+    const dl = new Date(b.deadline).getTime();
+    body = `
+      <div class="timer" data-timer="${b.id}" data-deadline="${dl}" data-tone="amber">
+        <div class="timer__top"><span>사장님 응답 대기</span><b class="cd-text">${remainText(dl - Date.now())}</b></div>
+        <div class="timer__bar"><div class="timer__fill" data-fill style="width:100%"></div></div>
+      </div>
+      <p class="bg-note">${esc(offerDetail(plan))}${b.usePoints && b.pointsToUse ? ` · 포인트 ${won(b.pointsToUse)}P 사용 예정` : ""}</p>
+      <div class="bg-actions">
+        <button class="btn btn--ghost btn--tiny" data-act="cancelBargain" data-id="${b.id}">흥정 취소</button>
+      </div>`;
+  }
+
+  if (b.status === "countered") {
+    body = `
+      <div class="counter">
+        <div class="counter__k">사장님 역제안</div>
+        <div class="counter__v">${esc(offerTitle(plan))} · 예상 결제 ${won(offerPay(b))}원</div>
+        <div class="counter__m">${esc(offerDetail(plan))}${b.counter && b.counter.message ? `<br>“${esc(b.counter.message)}”` : ""}</div>
+      </div>
+      <div class="bg-actions">
+        <button class="btn btn--primary btn--tiny" data-act="acceptCounter" data-id="${b.id}">이 조건으로 수락</button>
+        <button class="btn btn--ghost btn--tiny" data-act="declineCounter" data-id="${b.id}">거절</button>
+      </div>`;
+  }
+
+  if (b.status === "accepted" && coupon) {
+    const held = coupon.pointsHeld || 0;
+    body = `
+      <div class="coupon">
+        <div class="coupon__qr" data-act="zoomQr" data-code="${esc(coupon.code)}" data-title="${esc(s.name)} 확정 쿠폰" role="button" tabindex="0" aria-label="쿠폰 QR 크게 보기">
+          <canvas data-qr="${esc(coupon.code)}" aria-hidden="true"></canvas>
+        </div>
+        <div class="coupon__body">
+          <div class="coupon__code num">${esc(coupon.code)}</div>
+          <div class="coupon__title">${esc(offerTitle(coupon.plan))} · ${won(offerPay(b))}원</div>
+          <div class="coupon__meta">${esc(fmtDT(b.visitAt))} 방문 · 유효 ${esc(fmtClock(coupon.validUntil))}까지<br>결제 전 사장님께 이 QR을 보여주세요</div>
+          ${held ? `<div class="coupon__held">통합포인트 ${won(held)}P 홀드됨</div>` : ""}
+        </div>
+      </div>
+      <div class="bg-actions">
+        <button class="btn btn--ghost btn--tiny" data-act="zoomQr" data-code="${esc(coupon.code)}" data-title="${esc(s.name)} 확정 쿠폰">QR 크게 보기</button>
+        <button class="btn btn--ghost btn--tiny" data-act="cancelBargain" data-id="${b.id}">방문 취소</button>
+      </div>`;
+  }
+
+  if (b.status === "rejected") {
+    body = `<p class="bg-note">${b.rejectReason ? `사장님: “${esc(b.rejectReason)}”` : "이번 조건은 어렵다고 답이 왔어요."} 같은 매장에 다른 조건으로 다시 제안할 수 있어요.</p>
+      <div class="bg-actions"><button class="btn btn--ghost btn--tiny" data-act="retry" data-id="${b.id}">다시 흥정하기</button></div>`;
+  }
+  if (b.status === "expired") {
+    body = `<p class="bg-note">응답 시간이 지나 자동으로 종료됐어요. 결제된 금액은 없습니다.</p>
+      <div class="bg-actions"><button class="btn btn--ghost btn--tiny" data-act="retry" data-id="${b.id}">다시 흥정하기</button></div>`;
+  }
+  if (b.status === "used") {
+    body = `<p class="bg-note">${esc(fmtDT(b.visitAt))} 방문 · 쿠폰 사용 완료${b.coupon ? ` (${esc(b.coupon.code)})` : ""}</p>`;
+  }
+  if (b.status === "canceled") {
+    body = `<p class="bg-note">손님이 흥정을 취소했어요.</p>`;
+  }
+
+  return `<article class="bg-card" data-status="${b.status}" data-bargain="${b.id}">
+    <div class="bg-head">
+      <div class="bg-who">
+        <span class="bg-tile" style="background:${s.tone}">${s.short}</span>
+        <div style="min-width:0">
+          <div class="bg-name">${esc(s.name)}</div>
+          <div class="bg-when num">${b.id} · ${fmtDT(b.createdAt)}</div>
+        </div>
+      </div>
+      <span class="chip ${meta.cls}">${meta.label}</span>
+    </div>
+    <div class="bg-terms">${termsHtml}</div>
+    ${body}
+  </article>`;
+}
+
+/* ---------------- 사장님 · 요청함 ---------------- */
+function renderOwnerInbox() {
+  const host = $("#viewOwnerInbox");
+  const store = storeById(ui.ownerStore);
+  const g = guardOf(store.id);
+  const reqs = state.bargains.filter(b => b.storeId === store.id && b.status === "pending")
+    .sort((a, b) => a.deadline - b.deadline);
+  const countered = state.bargains.filter(b => b.storeId === store.id && b.status === "countered");
+  const done = state.bargains.filter(b => b.storeId === store.id && ["accepted", "rejected", "used", "expired", "canceled"].includes(b.status)).slice(0, 4);
+
+  host.innerHTML = `
+    <div class="sec__head">
+      <h2 class="sec__title">흥정 요청함</h2>
+      <span class="sec__sub">응답할 요청 ${reqs.length}건</span>
+    </div>
+    <div class="storebar" role="tablist" aria-label="매장 선택">
+      ${STORES.map(s => `
+        <button role="tab" aria-selected="${s.id === ui.ownerStore}" class="${s.id === ui.ownerStore ? "is-on" : ""}" data-act="ownerStore" data-store="${s.id}">
+          <span class="dot" style="background:${s.tone}"></span>${esc(s.name)}
+          ${pendingFor(s.id).length ? `<span class="tab__count" style="margin-left:2px">${pendingFor(s.id).length}</span>` : ""}
+        </button>`).join("")}
+    </div>
+
+    <div class="alert alert--green is-on" style="margin-bottom:14px">
+      <span><b>${esc(store.name)}</b> 운영 기준 — 최대 <b>${g.maxDiscount}%</b> · 응답 <b>${g.responseMin}분</b> · 최소 주문 <b>${won(g.minOrder)}원</b>
+      <button class="aside__link" style="margin-left:6px" data-act="tab" data-tab="settings">설정 바꾸기</button></span>
+    </div>
+
+    <div class="bargains" id="ownerReqList">
+      ${reqs.length ? reqs.map(b => ownerRequestCard(b, g)).join("") : `
+        <div class="empty"><b>지금은 도착한 흥정이 없어요</b>
+          손님 모드에서 흥정을 보내면 이 화면에 바로 나타나요.<br>
+          <button class="btn btn--primary btn--tiny" style="margin-top:10px" data-act="mode" data-mode="guest">손님 모드로 보내기</button>
+        </div>`}
+    </div>
+
+    ${countered.length ? `
+      <div class="sec__head" style="margin-top:24px">
+        <h2 class="sec__title" style="font-size:14px">역제안 보낸 요청</h2>
+        <span class="sec__sub">손님 답을 기다리는 중</span>
+      </div>
+      <div class="bargains">${countered.map(b => ownerRequestCard(b, g)).join("")}</div>` : ""}
+
+    ${done.length ? `
+      <div class="sec__head" style="margin-top:24px">
+        <h2 class="sec__title" style="font-size:14px">최근 처리</h2>
+        <span class="sec__sub">최근 4건</span>
+      </div>
+      <div class="bargains">${done.map(b => ownerDoneCard(b)).join("")}</div>` : ""}
+  `;
+  updateCountdowns();
+}
+
+function ownerRequestCard(b, g) {
+  const cu = custById(b.customerId);
+  const plan = activeOffer(b);
+  const dl = new Date(b.deadline).getTime();
+  const isCountered = b.status === "countered";
+  const overDiscount = plan.type === "price" && Number(plan.discountPct) > g.maxDiscount;
+  const terms = [
+    { k:"인원 · 방문", v:`${b.party}명 · ${fmtClock(b.visitAt)}` },
+    { k:"제안", v: offerTitle(plan) },
+    { k:"예상 결제", v:`${won(offerPay(b))}원` },
+    { k:"통합포인트", v: b.usePoints && b.pointsToUse ? `${won(b.pointsToUse)}P 사용` : "사용 안 함" }
+  ];
+  const note = b.requestText ? `<p class="bg-note">“${esc(b.requestText)}”</p>` : "";
+
+  return `<article class="req${isCountered ? " req--countered" : ""}" data-request="${b.id}">
+    <div class="req__top">
+      <div>
+        <div class="req__cust">${esc(cu.name)} <span class="chip chip--line">${esc(cu.id)}</span>
+          ${b.usePoints && b.pointsToUse ? `<span class="chip chip--gold">포인트 결제</span>` : ""}
+          ${overDiscount ? `<span class="chip chip--terra">한도 초과</span>` : ""}
+        </div>
+        <div class="req__time num">${b.id} · ${fmtDT(b.createdAt)} 접수</div>
+      </div>
+      <span class="chip ${statusMeta(b.status).cls}">${isCountered ? "역제안 보냄" : "응답 대기"}</span>
+    </div>
+    <div class="req__terms">
+      ${terms.map(t => `<div class="term"><div class="term__k">${t.k}</div><div class="term__v num">${esc(t.v)}</div></div>`).join("")}
+    </div>
+    ${isCountered ? `<p class="bg-note">역제안: ${esc(offerTitle(plan))} · ${esc(offerDetail(plan))}</p>` : note}
+
+    ${isCountered ? `
+      <div class="timer timer--slate" data-timer="${b.id}" data-deadline="${dl}" data-tone="slate">
+        <div class="timer__top"><span>손님 응답 대기</span><b class="cd-text">${remainText(dl - Date.now())}</b></div>
+        <div class="timer__bar"><div class="timer__fill" data-fill style="width:100%"></div></div>
+      </div>` : `
+      <div class="timer" data-timer="${b.id}" data-deadline="${dl}" data-tone="amber">
+        <div class="timer__top"><span>남은 응답 시간</span><b class="cd-text">${remainText(dl - Date.now())}</b></div>
+        <div class="timer__bar"><div class="timer__fill" data-fill style="width:100%"></div></div>
+      </div>
+      <div class="req__actions">
+        <button class="btn btn--primary" data-act="acceptReq" data-id="${b.id}">수락</button>
+        <button class="btn btn--soft btn--icon" data-act="counterReq" data-id="${b.id}">역제안</button>
+        <button class="btn btn--danger btn--icon" data-act="rejectReq" data-id="${b.id}">거절</button>
+      </div>
+      <div id="counter-${b.id}"></div>`}
+  </article>`;
+}
+
+function ownerDoneCard(b) {
+  const s = storeById(b.storeId);
+  const cu = custById(b.customerId);
+  const meta = statusMeta(b.status);
+  return `<article class="req req--flat">
+    <div class="req__top">
+      <div class="req__cust" style="font-size:13px">${esc(cu.name)} <span class="req__id">${b.id}</span></div>
+      <span class="chip ${meta.cls}">${meta.label}</span>
+    </div>
+    <div class="req__time" style="margin-top:2px">${esc(s.name)} · ${fmtDT(b.createdAt)} · ${esc(offerTitle(activeOffer(b)))}</div>
+  </article>`;
+}
+
+function counterPanel(b) {
+  const g = guardOf(b.storeId);
+  const plan = activeOffer(b);
+  const preset = plan.type === "price" ? Math.max(0, Math.min(g.maxDiscount, Number(plan.discountPct || 0) - 3)) : g.maxDiscount;
+  return `<div class="counterform">
+    <div class="counterform__head"><span>역제안 조건</span>
+      <button class="aside__link" data-act="cancelCounter" data-id="${b.id}">닫기</button></div>
+    <div class="grid-2" style="margin-bottom:10px">
+      <div>
+        <label class="label" for="cType-${b.id}">제안 방식</label>
+        <div class="select-wrap">
+          <select class="input" id="cType-${b.id}" data-act="counterType" data-id="${b.id}">
+            <option value="price"${plan.type === "price" ? " selected" : ""}>가격 할인</option>
+            <option value="service"${plan.type === "service" ? " selected" : ""}>서비스 메뉴</option>
+            <option value="package"${plan.type === "package" ? " selected" : ""}>패키지</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="cDiscount-${b.id}">할인율 <small>최대 ${g.maxDiscount}%</small></label>
+        <input class="input num" id="cDiscount-${b.id}" type="number" min="0" max="${g.maxDiscount}" step="1" value="${preset}" ${plan.type === "price" ? "" : "disabled"}>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:10px">
+      <div>
+        <label class="label" for="cBase-${b.id}">주문 금액</label>
+        <input class="input num" id="cBase-${b.id}" type="number" min="0" step="1000" value="${Number(b.baseAmount || 0)}">
+      </div>
+      <div>
+        <label class="label" for="cPackage-${b.id}">패키지 총액</label>
+        <input class="input num" id="cPackage-${b.id}" type="number" min="0" step="1000" value="${Number(b.packageTotal || b.baseAmount || 0)}" ${plan.type === "package" ? "" : "disabled"}>
+      </div>
+    </div>
+    <div style="margin-bottom:10px">
+      <label class="label" for="cText-${b.id}">서비스·안내 문구</label>
+      <input class="input" id="cText-${b.id}" type="text" maxlength="80"
+        value="${esc(plan.type === "service" ? (plan.text || "") : "")}"
+        placeholder="예) 4인 이상이면 감자튀김 1개 서비스드릴게요">
+    </div>
+    <div style="margin-bottom:11px">
+      <label class="label" for="cMsg-${b.id}">손님께 한마디 <small>선택</small></label>
+      <input class="input" id="cMsg-${b.id}" type="text" maxlength="60" placeholder="예) 7시는 예약이 많아 6시30분 어떠세요?">
+    </div>
+    <button class="btn btn--accent btn--block" data-act="sendCounter" data-id="${b.id}">이 조건으로 역제안 보내기</button>
+  </div>`;
+}
+
+/* ---------------- 사장님 · 포인트 단말 ---------------- */
+function settlement(storeId) {
+  let issued = 0, received = 0, paid = 0;
+  state.customers.forEach(cu => (cu.txs || []).forEach(tx => {
+    if (tx.type === "earn" && tx.storeId === storeId) issued += tx.points;
+    if (tx.type === "use" && Array.isArray(tx.alloc)) {
+      tx.alloc.forEach(a => {
+        if (a.storeId === storeId && tx.storeId !== storeId) paid += a.points;
+        if (tx.storeId === storeId && a.storeId !== storeId) received += a.points;
+      });
+    }
+  }));
+  const net = received - paid;
+  const fee = Math.round(Math.max(0, received) * FEE_RATE);
+  return { issued, received, paid, net, fee, payout: net - fee };
+}
+
+function renderOwnerPos() {
+  const host = $("#viewOwnerPos");
+  const store = storeById(ui.ownerStore);
+  const g = guardOf(store.id);
+  const c = custById(ui.posCustomer);
+  const settle = settlement(store.id);
+  const coupons = state.bargains.filter(b => b.storeId === store.id && b.customerId === c.id && b.status === "accepted");
+
+  const custCards = state.customers.map(cu => `
+    <button class="cust${cu.id === ui.posCustomer ? " is-on" : ""}" data-act="posCustomer" data-cid="${cu.id}" aria-pressed="${cu.id === ui.posCustomer}">
+      <span class="cust__n">${esc(cu.name)}</span>
+      <span class="cust__i num">${esc(cu.id)}</span>
+      <span class="cust__p num">${won(cu.balance)}P <small>사용 가능</small></span>
+    </button>`).join("");
+
+  const couponHtml = coupons.length ? coupons.map(b => `
+    <div class="coupon" style="margin-top:0">
+      <div class="coupon__qr" data-act="zoomQr" data-code="${esc(b.coupon.code)}" data-title="${esc(store.name)} 확정 쿠폰">
+        <canvas data-qr="${esc(b.coupon.code)}"></canvas>
+      </div>
+      <div class="coupon__body">
+        <div class="coupon__code num">${esc(b.coupon.code)}</div>
+        <div class="coupon__title">${esc(offerTitle(activeOffer(b)))} · ${won(offerPay(b))}원</div>
+        <div class="coupon__meta">${esc(custById(b.customerId).name)} · ${esc(fmtDT(b.visitAt))} 방문 예정${b.coupon.pointsHeld ? ` · 홀드 ${won(b.coupon.pointsHeld)}P` : ""}</div>
+      </div>
+      <button class="btn btn--primary btn--tiny" data-act="redeemCoupon" data-id="${b.id}">쿠폰 사용</button>
+    </div>`).join("") : `<p class="hint" style="margin:0">이 손님이 이 매장에서 쓸 확정 쿠폰은 없어요. 손님 모드에서 흥정을 성사시켜 보세요.</p>`;
+
+  host.innerHTML = `
+    <div class="sec__head">
+      <h2 class="sec__title">통합포인트 단말</h2>
+      <span class="sec__sub">${esc(store.name)} · 적립 ${store.rate}%</span>
+    </div>
+    <div class="storebar" role="tablist" aria-label="매장 선택">
+      ${STORES.map(s => `
+        <button role="tab" aria-selected="${s.id === ui.ownerStore}" class="${s.id === ui.ownerStore ? "is-on" : ""}" data-act="ownerStore" data-store="${s.id}">
+          <span class="dot" style="background:${s.tone}"></span>${esc(s.name)}
+        </button>`).join("")}
+    </div>
+
+    <div class="card card--pad">
+      <div class="sec__title" style="font-size:13.5px;margin-bottom:9px">고객 선택 <span class="tiny muted" style="font-weight:500;margin-left:4px">전화번호·QR로 조회</span></div>
+      <div class="custs">${custCards}</div>
+
+      <div class="divider"></div>
+
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <span class="label" style="margin:0">결제 처리</span>
+        <span class="tiny muted num">${esc(c.name)} · 보유 ${won(c.balance + c.held)}P</span>
+      </div>
+      <div class="seg" role="group" aria-label="적립 또는 사용">
+        <button class="${ui.posMode === "earn" ? "is-on" : ""}" data-act="posMode" data-mode="earn">적립</button>
+        <button class="${ui.posMode === "use" ? "is-on" : ""}" data-act="posMode" data-mode="use">사용</button>
+      </div>
+
+      <div style="margin-top:12px">
+        <label class="label" for="payInput">${ui.posMode === "earn" ? "결제 금액" : "사용할 포인트"} <small>${ui.posMode === "earn" ? `적립률 ${store.rate}%` : `사용 가능 ${won(c.balance)}P`}</small></label>
+        <div class="amt">
+          <input id="payInput" class="num" type="text" inputmode="numeric" autocomplete="off" value="${won(ui.amount)}" aria-label="${ui.posMode === "earn" ? "결제 금액" : "사용할 포인트"}">
+          <span>${ui.posMode === "earn" ? "원" : "P"}</span>
+        </div>
+        <div class="quick">
+          ${[10000, 20000, 30000, 50000].map(v => `<button data-act="amount" data-value="${v}">${won(v)}${ui.posMode === "earn" ? "원" : "P"}</button>`).join("")}
+          ${ui.posMode === "use" ? `<button data-act="amount" data-value="${c.balance}">전액</button>` : ""}
+        </div>
+      </div>
+
+      <div class="est" style="margin-top:12px">
+        <div class="est__row"><span>${ui.posMode === "earn" ? "이번 결제 적립 예정" : "차감 예정 포인트"}</span><b class="num" id="posPreview">${ui.posMode === "earn" ? "+" + won(Math.floor(ui.amount * store.rate / 100)) + "P" : "−" + won(Math.min(ui.amount, c.balance)) + "P"}</b></div>
+        <div class="est__row"><span>결제 후 잔액</span><b class="num" id="posAfter">${won(ui.posMode === "earn" ? c.balance + Math.floor(ui.amount * store.rate / 100) : Math.max(0, c.balance - ui.amount))}P</b></div>
+        <div style="margin-top:11px">
+          <button class="btn btn--primary btn--block" data-act="posRun" id="posRunBtn" ${ui.posMode === "use" && c.balance <= 0 ? "disabled" : ""}>
+            ${ui.posMode === "earn" ? `${won(Math.floor(ui.amount * store.rate / 100))}P 적립하기` : `${won(Math.min(ui.amount, c.balance))}P 사용하기`}
+          </button>
+        </div>
+      </div>
+
+      ${ui.lastReceipt ? `<div class="receipt">
+        <div class="r-line"><span>${esc(ui.lastReceipt.storeName)}</span><span class="num">${esc(ui.lastReceipt.time)}</span></div>
+        <div class="r-line"><span>${esc(ui.lastReceipt.customerName)} · ${esc(ui.lastReceipt.customerId)}</span><span class="num">${esc(ui.lastReceipt.kind)}</span></div>
+        <div class="r-total"><span>${ui.lastReceipt.type === "earn" ? "적립" : "사용"}</span><span class="num">${ui.lastReceipt.type === "earn" ? "+" : "−"}${won(ui.lastReceipt.points)}P</span></div>
+        <div class="r-line" style="margin-top:4px;color:#B9D3C6"><span>남은 잔액</span><span class="num">${won(ui.lastReceipt.after)}P</span></div>
+      </div>` : ""}
+    </div>
+
+    <div class="card card--pad" style="margin-top:14px">
+      <div class="sec__title" style="font-size:13.5px;margin-bottom:9px">확정 쿠폰 · 흥정 연동</div>
+      ${couponHtml}
+    </div>
+
+    <div class="card card--pad" style="margin-top:14px">
+      <div class="sec__title" style="font-size:13.5px;margin-bottom:2px">가맹점 간 정산 요약</div>
+      <p class="hint" style="margin:0 0 4px">이번 달 누적 기준 · 매장 간 포인트 상계</p>
+      <div class="settle">
+        <div class="settle__row"><span>우리 매장 적립 발행</span><b class="num">${won(settle.issued)}P</b></div>
+        <div class="settle__row"><span>우리 포인트가 타 매장에서 사용 <em class="tiny muted" style="font-style:normal">(지급 예정)</em></span><b class="num minus">−${won(settle.paid)}P</b></div>
+        <div class="settle__row"><span>타 매장 포인트를 우리가 받아줌 <em class="tiny muted" style="font-style:normal">(수령 예정)</em></span><b class="num plus">+${won(settle.received)}P</b></div>
+        <div class="settle__row"><span>플랫폼 정산 수수료 <em class="tiny muted" style="font-style:normal">(수령액 2.9%)</em></span><b class="num minus">−${won(settle.fee)}P</b></div>
+      </div>
+      <div class="settle__net">
+        <span>이번 달 정산 예정액</span>
+        <b class="num">${settle.payout >= 0 ? "+" : "−"}${won(Math.abs(settle.payout))}<small>원</small></b>
+      </div>
+      <p class="hint">양수면 플랫폼에서 받을 금액, 음수면 정산일에 보낼 금액이에요. 1P = 1원 기준.</p>
+    </div>
+  `;
+
+  $$("#viewOwnerPos canvas[data-qr]").forEach(cv => drawQR(cv, cv.dataset.qr));
+}
+
+/* ---------------- 사장님 · 설정 ---------------- */
+function renderOwnerSettings() {
+  const store = storeById(ui.ownerStore);
+  const g = guardOf(store.id);
+  $("#gMax").value = String(g.maxDiscount);
+  $("#gMin").value = String(g.responseMin);
+  $("#gOrder").value = String(g.minOrder);
+  $("#gMaxVal").textContent = String(g.maxDiscount);
+  $("#gMinVal").textContent = String(g.responseMin);
+  $("#gOrderVal").textContent = won(g.minOrder);
+  $("#gPreview").textContent = `최대 ${g.maxDiscount}% 할인 · ${g.responseMin}분 내 응답 · 최소 주문 ${won(g.minOrder)}원`;
+  $("#gRate").textContent = `${store.rate}%`;
+
+  // 매장 선택 바를 설정 화면 상단에 넣기
+  let bar = $("#viewOwnerSettings .storebar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.className = "storebar";
+    bar.setAttribute("role", "tablist");
+    bar.setAttribute("aria-label", "매장 선택");
+    const head = $("#viewOwnerSettings .sec__head");
+    head.insertAdjacentElement("afterend", bar);
+  }
+  bar.innerHTML = STORES.map(s => `
+    <button role="tab" aria-selected="${s.id === ui.ownerStore}" class="${s.id === ui.ownerStore ? "is-on" : ""}" data-act="ownerStore" data-store="${s.id}">
+      <span class="dot" style="background:${s.tone}"></span>${esc(s.name)}
+    </button>`).join("");
+}
+
+/* ---------------- countdown ---------------- */
+/* 화면과 무관하게 마감 지난 흥정을 상태 전이시킨다 */
+function sweepExpired() {
+  const now = Date.now();
+  let changed = false;
+  state.bargains.forEach(b => {
+    if ((b.status === "pending" || b.status === "countered") && new Date(b.deadline).getTime() <= now) {
+      b.status = "expired";
+      b.log.push({ at: new Date(now).toISOString(), text: "응답 시간이 지나 자동 종료됐어요." });
+      changed = true;
+    }
+  });
+  if (changed) {
+    save();
+    toast("응답 시간이 지나 흥정이 자동 종료됐어요", "warn");
+    if (typeof render === "function") render();
+  }
+  return changed;
+}
+
+function updateCountdowns() {
+  if (sweepExpired()) return;   // 상태가 바뀌면 sweepExpired 가 다시 렌더한다
+  const now = Date.now();
+  $$("[data-timer]").forEach(el => {
+    const id = el.dataset.timer;
+    const b = state.bargains.find(x => x.id === id);
+    if (!b) return;
+    const deadline = Number(el.dataset.deadline) || new Date(b.deadline).getTime();
+    const left = deadline - now;
+    const textEl = $(".cd-text", el);
+    const fill = $("[data-fill]", el);
+    if (textEl) textEl.textContent = remainText(left);
+    if (fill) {
+      const total = Math.max(60000, deadline - new Date(b.createdAt).getTime());
+      fill.style.width = clamp((left / total) * 100, 0, 100).toFixed(1) + "%";
+    }
+    el.classList.toggle("is-urgent", left < 5 * 60000 && left > 0);
+  });
+}
+
+/* ---------------- points engine ---------------- */
+function consumeLots(customer, amount) {
+  let left = amount;
+  const alloc = [];
+  for (const lot of customer.lots) {
+    if (left <= 0) break;
+    if (lot.remaining <= 0) continue;
+    const take = Math.min(lot.remaining, left);
+    lot.remaining -= take;
+    left -= take;
+    const found = alloc.find(a => a.storeId === lot.storeId);
+    if (found) found.points += take; else alloc.push({ storeId: lot.storeId, points: take });
+  }
+  return alloc;
+}
+
+function posRun() {
+  const store = storeById(ui.ownerStore);
+  const c = custById(ui.posCustomer);
+  const amount = Math.max(0, Number(String($("#payInput").value || "").replace(/[^0-9]/g, "") || 0));
+  if (ui.posMode === "earn") {
+    if (amount <= 0) { toast("결제 금액을 입력해 주세요", "warn"); return; }
+    const points = Math.floor(amount * store.rate / 100);
+    if (points <= 0) { toast("적립될 포인트가 없어요", "warn"); return; }
+    c.balance += points;
+    c.lots.push({ storeId: store.id, total: points, remaining: points, at: new Date().toISOString() });
+    c.txs.push({ at: new Date().toISOString(), type: "earn", storeId: store.id, points, note: `결제 ${won(amount)}원 적립` });
+    ui.lastReceipt = { storeName: store.name, time: fmtClock(new Date().toISOString()), customerName: c.name, customerId: c.id, kind: `결제 ${won(amount)}원`, type: "earn", points, after: c.balance };
+    save();
+    toast(`${won(points)}P 적립 완료 · 잔액 ${won(c.balance)}P`, "ok");
+    renderOwnerPos();
+    renderAside();
+  } else {
+    if (amount <= 0) { toast("사용할 포인트를 입력해 주세요", "warn"); return; }
+    if (c.balance <= 0) { toast("사용 가능한 포인트가 없어요", "warn"); return; }
+    const use = Math.min(amount, c.balance);
+    const alloc = consumeLots(c, use);
+    c.balance -= use;
+    c.txs.push({ at: new Date().toISOString(), type: "use", storeId: store.id, points: use, note: "통합포인트 결제", alloc });
+    ui.lastReceipt = { storeName: store.name, time: fmtClock(new Date().toISOString()), customerName: c.name, customerId: c.id, kind: "통합포인트", type: "use", points: use, after: c.balance };
+    save();
+    toast(`${won(use)}P 사용 완료 · 잔액 ${won(c.balance)}P`, "ok");
+    renderOwnerPos();
+    renderAside();
+  }
+}
+
+function redeemCoupon(bargainId) {
+  const b = state.bargains.find(x => x.id === bargainId);
+  if (!b || b.status !== "accepted") return;
+  const c = custById(b.customerId);
+  const held = b.coupon ? Number(b.coupon.pointsHeld || 0) : 0;
+  if (held > 0) {
+    const use = Math.min(held, c.held);
+    const alloc = consumeLots(c, use);
+    c.held = Math.max(0, c.held - use);
+    c.txs.push({ at: new Date().toISOString(), type: "use", storeId: b.storeId, points: use, note: `흥정 쿠폰 사용 (${b.coupon.code})`, alloc });
+    if (b.coupon) b.coupon.pointsHeld = 0;
+  }
+  b.status = "used";
+  b.log.push({ at: new Date().toISOString(), text: "매장에서 쿠폰을 사용했어요." });
+  save();
+  toast(`쿠폰 ${b.coupon ? b.coupon.code : ""} 사용 완료${held ? ` · 포인트 ${won(held)}P 차감` : ""}`, "ok");
+  render();
+}
+
+/* ---------------- actions ---------------- */
+function acceptRequest(id) {
+  const b = state.bargains.find(x => x.id === id);
+  if (!b || b.status !== "pending") return;
+  const c = custById(b.customerId);
+  const store = storeById(b.storeId);
+  const g = guardOf(b.storeId);
+  const plan = activeOffer(b);
+  if (plan.type === "price" && Number(plan.discountPct) > g.maxDiscount) {
+    toast(`가드레일 초과 — 최대 ${g.maxDiscount}%까지만 수락할 수 있어요`, "err");
+    return;
+  }
+  if (b.usePoints && b.pointsToUse > c.balance) {
+    toast(`손님 포인트가 부족해요 (필요 ${won(b.pointsToUse)}P / 보유 ${won(c.balance)}P)`, "err");
+    return;
+  }
+  const now = new Date().toISOString();
+  b.status = "accepted";
+  b.acceptedAt = now;
+  b.deadline = Date.now() + COUPON_HOLD_MIN * 60000;
+  const code = randomCode("DN");
+  b.coupon = {
+    code,
+    plan: plan.type === "price" ? { type:"price", discountPct:Number(plan.discountPct), baseAmount:Number(b.baseAmount || g.minOrder) }
+      : plan.type === "service" ? { type:"service", text: plan.text || b.serviceText, baseAmount:Number(b.baseAmount) }
+      : { type:"package", packageText: plan.packageText || b.packageText, packageTotal:Number(plan.packageTotal), baseAmount:Number(b.baseAmount) },
+    pointsHeld: 0,
+    validUntil: new Date(new Date(b.visitAt).getTime() + 2 * 3600000).toISOString()
+  };
+  if (b.usePoints && b.pointsToUse > 0) {
+    const pts = Math.min(b.pointsToUse, c.balance);
+    c.balance -= pts;
+    c.held += pts;
+    c.txs.push({ at: now, type: "hold", storeId: b.storeId, points: pts, note: `흥정 쿠폰 확정 홀드 (${code})` });
+    b.coupon.pointsHeld = pts;
+  }
+  b.log.push({ at: now, text: `사장님이 ${offerTitle(b.coupon.plan)}로 수락했어요.` });
+  save();
+  toast(`수락 완료 · 손님에게 확정 쿠폰 ${code} 발급`, "ok");
+  render();
+  flash(`[data-request="${b.id}"]`);
+}
+
+function submitCounter(id) {
+  const b = state.bargains.find(x => x.id === id);
+  if (!b || b.status !== "pending") return;
+  const g = guardOf(b.storeId);
+  const type = $("#cType-" + id).value;
+  const discount = clamp(Number($("#cDiscount-" + id).value || 0), 0, g.maxDiscount);
+  const base = Number($("#cBase-" + id).value || b.baseAmount || 0);
+  const pkg = Number($("#cPackage-" + id).value || 0);
+  const text = $("#cText-" + id).value.trim();
+  const msg = $("#cMsg-" + id).value.trim();
+
+  if (type === "price" && discount <= 0) { toast("역제안 할인율을 입력해 주세요", "warn"); return; }
+  if (type === "service" && text.length < 2) { toast("제공할 서비스를 적어 주세요", "warn"); return; }
+  if (type === "package" && pkg <= 0) { toast("패키지 총액을 입력해 주세요", "warn"); return; }
+
+  const now = new Date().toISOString();
+  b.status = "countered";
+  b.counter = {
+    type, discountPct: type === "price" ? discount : 0,
+    baseAmount: base,
+    packageTotal: type === "package" ? pkg : 0,
+    packageText: type === "package" ? (b.packageText || "매장 추천 패키지") : "",
+    text: type === "service" ? text : "",
+    message: msg
+  };
+  b.deadline = Date.now() + g.responseMin * 60000;
+  b.log.push({ at: now, text: `사장님이 역제안을 보냈어요 (${offerTitle(b.counter)}).` });
+  save();
+  toast("역제안을 보냈어요 · 손님 답을 기다립니다", "ok");
+  render();
+}
+
+function rejectRequest(id) {
+  const b = state.bargains.find(x => x.id === id);
+  if (!b || b.status !== "pending") return;
+  const now = new Date().toISOString();
+  b.status = "rejected";
+  b.rejectReason = "이번 조건은 어려워요. 다음에 더 좋은 조건으로 뵐게요!";
+  b.log.push({ at: now, text: "사장님이 거절했어요." });
+  save();
+  toast("흥정을 거절했어요", "warn");
+  render();
+}
+
+function guestAcceptCounter(id) {
+  const b = state.bargains.find(x => x.id === id);
+  if (!b || b.status !== "countered") return;
+  const c = custById(b.customerId);
+  const g = guardOf(b.storeId);
+  if (b.usePoints && b.pointsToUse > c.balance) {
+    toast(`포인트가 부족해요 (필요 ${won(b.pointsToUse)}P / 보유 ${won(c.balance)}P)`, "err");
+    return;
+  }
+  const now = new Date().toISOString();
+  const plan = JSON.parse(JSON.stringify(b.counter));
+  b.status = "accepted";
+  b.acceptedAt = now;
+  const code = randomCode("DN");
+  b.coupon = { code, plan, pointsHeld: 0,
+    validUntil: new Date(new Date(b.visitAt).getTime() + 2 * 3600000).toISOString() };
+  if (b.usePoints && b.pointsToUse > 0) {
+    const pts = Math.min(b.pointsToUse, c.balance);
+    c.balance -= pts;
+    c.held += pts;
+    c.txs.push({ at: now, type: "hold", storeId: b.storeId, points: pts, note: `흥정 쿠폰 확정 홀드 (${code})` });
+    b.coupon.pointsHeld = pts;
+  }
+  b.log.push({ at: now, text: "손님이 역제안을 수락했어요. 쿠폰이 발급됐어요." });
+  save();
+  toast(`쿠폰 ${code} 발급 완료 · 방문 때 보여주세요`, "ok");
+  render();
+}
+
+function guestDeclineCounter(id) {
+  const b = state.bargains.find(x => x.id === id);
+  if (!b || b.status !== "countered") return;
+  b.status = "canceled";
+  b.log.push({ at: new Date().toISOString(), text: "손님이 역제안을 거절했어요." });
+  save();
+  toast("역제안을 거절했어요", "warn");
+  render();
+}
+
+function cancelBargain(id) {
+  const b = state.bargains.find(x => x.id === id);
+  if (!b) return;
+  if (!["pending", "accepted", "countered"].includes(b.status)) return;
+  const c = custById(b.customerId);
+  if (b.coupon && b.coupon.pointsHeld > 0) {
+    const held = b.coupon.pointsHeld;
+    c.held = Math.max(0, c.held - held);
+    c.balance += held;
+    c.txs.push({ at: new Date().toISOString(), type: "release", storeId: b.storeId, points: held, note: `흥정 취소로 포인트 반환 (${b.coupon.code})` });
+    b.coupon.pointsHeld = 0;
+  }
+  b.status = "canceled";
+  b.log.push({ at: new Date().toISOString(), text: "흥정이 취소됐어요." });
+  save();
+  toast("흥정을 취소했어요 · 홀드 포인트는 반환됩니다", "warn");
+  render();
+}
+
+function retryBargain(id) {
+  const b = state.bargains.find(x => x.id === id);
+  if (!b) return;
+  ui.guestStore = b.storeId;
+  renderGuestForm();
+  if (b.type === "price") {
+    $("#baseInput").value = String(b.baseAmount || storeById(b.storeId).avgOrder);
+    $("#baseInput").dataset.touched = "1";
+    $("#discountInput").value = String(Math.min(b.discountPct || 10, guardOf(b.storeId).maxDiscount));
+  } else if (b.type === "service") {
+    $("#baseInput2").value = String(b.baseAmount || 0);
+    $("#baseInput2").dataset.touched = "1";
+    $("#serviceInput").value = b.serviceText || b.requestText || "";
+  } else {
+    $("#packageInput").value = b.packageText || "";
+    $("#packageTotal").value = String(b.packageTotal || 0);
+  }
+  $(`input[name="offerType"][value="${b.type}"]`).checked = true;
+  $("#requestInput").value = b.requestText || "";
+  updateOfferFields();
+  updateEstimate();
+  setTab("form");
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  const act = t.dataset.act;
+
+  if (act === "mode") { setMode(t.dataset.mode); return; }
+  if (act === "tab") { setTab(t.dataset.tab); return; }
+  if (act === "reset") {
+    openModal(`<div class="modal__title">데모를 처음 상태로 되돌릴까요?</div>
+      <p class="modal__text">보낸 흥정, 쿠폰, 포인트 내역이 모두 초기 예시 데이터로 바뀝니다.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" data-act="closeModal">취소</button>
+        <button class="btn btn--accent" data-act="resetConfirm">초기화</button>
+      </div>`);
+    return;
+  }
+  if (act === "resetConfirm") {
+    state = baseState();
+    ui.mode = "guest"; ui.tab = { guest:"home", owner:"inbox" };
+    ui.guestStore = "samgye"; ui.ownerStore = "samgye"; ui.posCustomer = "G-1024";
+    ui.posMode = "earn"; ui.amount = 25000; ui.lastReceipt = null;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+    save();
+    closeModal();
+    render();
+    toast("데모를 초기화했어요", "ok");
+    return;
+  }
+  if (act === "closeModal") { closeModal(); return; }
+  if (act === "zoomQr") {
+    const code = t.dataset.code || "";
+    openModal(`<div class="modal__title">${esc(t.dataset.title || "확정 쿠폰")}</div>
+      <p class="modal__text">결제 전 사장님께 이 화면을 보여주세요.</p>
+      <div class="qrbig"><canvas id="modalQr"></canvas><div class="num" style="font-size:12px;letter-spacing:.18em;color:var(--ink-3)">${esc(code)}</div></div>
+      <p class="hint" style="text-align:center">시안용 QR 패턴입니다 · 실제 스캔은 되지 않아요</p>
+      <div class="modal__actions"><button class="btn btn--primary" data-act="closeModal">닫기</button></div>`);
+    const cv = $("#modalQr");
+    if (cv) drawQR(cv, code);
+    return;
+  }
+  if (act === "goBargain") {
+    const s = storeById(t.dataset.store);
+    ui.guestStore = s.id;
+    if (!s.negotiable) { toast(`${s.name}은 포인트 전용 매장이에요`, "warn"); return; }
+    renderGuestForm();
+    setTab("form");
+    return;
+  }
+  if (act === "infoBakery") {
+    toast("포인트 적립·사용만 되는 매장이에요", "warn");
+    return;
+  }
+  if (act === "pickStore") {
+    const s = storeById(t.dataset.store);
+    ui.guestStore = s.id;
+    const b1 = $("#baseInput"), b2 = $("#baseInput2");
+    if (b1) { delete b1.dataset.touched; b1.value = String(s.avgOrder); }
+    if (b2) { delete b2.dataset.touched; b2.value = String(s.avgOrder); }
+    renderGuestForm();
+    return;
+  }
+  if (act === "party") {
+    const input = $("#partyInput");
+    input.value = String(clamp(Number(input.value || 1) + Number(t.dataset.step), 1, 20));
+    return;
+  }
+  if (act === "pointsAll") {
+    $("#pointsUseInput").value = String(me().balance);
+    updateEstimate();
+    return;
+  }
+  if (act === "cancelCounter") {
+    const b = state.bargains.find(x => x.id === t.dataset.id);
+    $("#counter-" + t.dataset.id).innerHTML = "";
+    if (b) { /* 폼만 닫기 */ }
+    return;
+  }
+  if (act === "ownerStore") {
+    ui.ownerStore = t.dataset.store;
+    ui.posCustomer = "G-1024";
+    render();
+    return;
+  }
+  if (act === "acceptReq") { acceptRequest(t.dataset.id); return; }
+  if (act === "counterReq") {
+    const b = state.bargains.find(x => x.id === t.dataset.id);
+    const host = $("#counter-" + t.dataset.id);
+    if (!b || !host) return;
+    host.innerHTML = host.innerHTML ? "" : counterPanel(b);
+    return;
+  }
+  if (act === "sendCounter") { submitCounter(t.dataset.id); return; }
+  if (act === "rejectReq") { rejectRequest(t.dataset.id); return; }
+  if (act === "acceptCounter") { guestAcceptCounter(t.dataset.id); return; }
+  if (act === "declineCounter") { guestDeclineCounter(t.dataset.id); return; }
+  if (act === "cancelBargain") { cancelBargain(t.dataset.id); return; }
+  if (act === "retry") { retryBargain(t.dataset.id); return; }
+  if (act === "posCustomer") {
+    ui.posCustomer = t.dataset.cid;
+    renderOwnerPos();
+    return;
+  }
+  if (act === "posMode") {
+    ui.posMode = t.dataset.mode;
+    ui.amount = ui.posMode === "earn" ? 25000 : 2000;
+    renderOwnerPos();
+    return;
+  }
+  if (act === "amount") {
+    const v = Number(t.dataset.value);
+    ui.amount = v;
+    const pay = $("#payInput");
+    if (pay) pay.value = won(v);
+    updatePosPreview();
+    return;
+  }
+  if (act === "posRun") { posRun(); return; }
+  if (act === "redeemCoupon") { redeemCoupon(t.dataset.id); return; }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#modal").hidden) closeModal();
+  const qr = e.target.closest && e.target.closest('[data-act="zoomQr"]');
+  if (qr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); qr.click(); }
+});
+
+/* form events */
+$("#bargainForm").addEventListener("submit", (e) => { e.preventDefault(); sendBargain(); });
+$("#typeCards").addEventListener("change", () => { updateOfferFields(); updateEstimate(); });
+$("#usePoints").addEventListener("change", (e) => {
+  $("#pointsField").hidden = !e.target.checked;
+  if (e.target.checked) {
+    const input = $("#pointsUseInput");
+    if (!Number(input.value)) input.value = String(Math.min(2000, me().balance));
+  }
+  updateEstimate();
+});
+["#baseInput", "#discountInput", "#baseInput2", "#pointsUseInput", "#packageTotal"].forEach(sel => {
+  const el = $(sel);
+  if (!el) return;
+  el.addEventListener("input", () => {
+    if (sel === "#baseInput" || sel === "#baseInput2") el.dataset.touched = "1";
+    updateEstimate();
+  });
+});
+$("#pointsUseInput").addEventListener("input", () => {
+  const el = $("#pointsUseInput");
+  const v = clamp(Number(el.value || 0), 0, me().balance);
+  if (Number(el.value) > me().balance) el.value = String(v);
+});
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "payInput") {
+    const digits = String(e.target.value || "").replace(/[^0-9]/g, "");
+    ui.amount = Math.min(Number(digits || 0), 99999999);
+    e.target.value = digits ? won(ui.amount) : "";
+    updatePosPreview();
+  }
+});
+$("#gMax").addEventListener("input", () => updateGuard("maxDiscount", Number($("#gMax").value)));
+$("#gMin").addEventListener("input", () => updateGuard("responseMin", Number($("#gMin").value)));
+$("#gOrder").addEventListener("input", () => updateGuard("minOrder", Number($("#gOrder").value)));
+
+function updatePosPreview() {
+  const store = storeById(ui.ownerStore);
+  const c = custById(ui.posCustomer);
+  const amount = Math.max(0, Number(String($("#payInput") ? $("#payInput").value : "").replace(/[^0-9]/g, "") || 0));
+  const prev = $("#posPreview"), after = $("#posAfter");
+  if (!prev) return;
+  if (ui.posMode === "earn") {
+    const p = Math.floor(amount * store.rate / 100);
+    prev.textContent = "+" + won(p) + "P";
+    after.textContent = won(c.balance + p) + "P";
+  } else {
+    const use = Math.min(amount, c.balance);
+    prev.textContent = "−" + won(use) + "P";
+    after.textContent = won(Math.max(0, c.balance - use)) + "P";
+  }
+}
+
+let guardTimer = null;
+function updateGuard(key, value) {
+  const store = storeById(ui.ownerStore);
+  const g = guardOf(store.id);
+  g[key] = value;
+  save();
+  renderOwnerSettings();
+  clearTimeout(guardTimer);
+  guardTimer = setTimeout(() => toast("가드레일 설정을 저장했어요", "ok"), 500);
+}
+
+/* init */
+state = loadState();
+save();
+sweepExpired();
+render();
+setInterval(updateCountdowns, 1000);
+</script>
+</body>
+</html>
